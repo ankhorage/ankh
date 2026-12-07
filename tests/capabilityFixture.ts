@@ -1,7 +1,7 @@
 import type { Capability } from '@ankhorage/contracts/capability';
 
 /*** Create one Ankh-owned test capability without defining another package's public namespace. */
-export function createCapability(id: Capability['id']): Capability {
+function createCapability(id: Capability['id']): Capability {
   if (!id.startsWith('fixture.')) {
     throw new Error(`Ankh test capabilities must use the fixture namespace, received "${id}".`);
   }

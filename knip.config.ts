@@ -1,5 +1,12 @@
 import { createKnipConfig } from '@ankhorage/devtools/knip';
 
 export default createKnipConfig({
-  ignoreFiles: ['eslint.config.mjs', 'paradox.config.ts', 'src/bin.ts', 'src/readme-usage.ts'],
+  entry: [
+    'src/index.ts',
+    'src/cli/index.ts',
+    'src/bin.ts',
+    'examples/*/index.ts',
+    'paradox.config.json',
+    'tests/fixtures/canonicalDoctorProvider.ts',
+  ],
 });

@@ -65,7 +65,7 @@ export interface AnkhCommandPlanningDiagnostic {
   readonly severity: 'error';
 }
 
-export interface AnkhResolvedPlannableCommand extends AnkhResolvedProviderCommand {
+interface AnkhResolvedPlannableCommand extends AnkhResolvedProviderCommand {
   readonly handler: AnkhPlanningHandler;
 }
 

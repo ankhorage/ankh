@@ -1,8 +1,0 @@
-{
-  "ignoreDependencies": ["@ankhorage/doctor"],
-  "rules": {
-    "files": "off",
-    "exports": "off",
-    "types": "off"
-  }
-}
