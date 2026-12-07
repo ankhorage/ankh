@@ -1,9 +1,11 @@
 [
   {
     "name": "AnkhCliRunResult",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/commandContext.ts",
     "sourceLocation": {
@@ -29,9 +31,11 @@
   },
   {
     "name": "AnkhCommandContext",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/commandContext.ts",
     "sourceLocation": {
@@ -94,9 +98,11 @@
   },
   {
     "name": "AnkhCommandExecutionContext",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/execution.ts",
     "sourceLocation": {
@@ -175,9 +181,11 @@
   },
   {
     "name": "AnkhCommandExecutionRequest",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/execution.ts",
     "sourceLocation": {
@@ -228,9 +236,11 @@
   },
   {
     "name": "AnkhCommandExecutionResult",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/execution.ts",
     "sourceLocation": {
@@ -256,9 +266,11 @@
   },
   {
     "name": "AnkhCommandHandler",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/execution.ts",
     "sourceLocation": {
@@ -276,9 +288,11 @@
   },
   {
     "name": "AnkhCommandHandlerBinding",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/execution.ts",
     "sourceLocation": {
@@ -313,9 +327,11 @@
   },
   {
     "name": "AnkhCommandInteraction",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/commandInteraction.ts",
     "sourceLocation": {
@@ -350,9 +366,11 @@
   },
   {
     "name": "AnkhCommandListing",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/providerRegistry.ts",
     "sourceLocation": {
@@ -427,9 +445,11 @@
   },
   {
     "name": "AnkhCommandPlan",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/planning.ts",
     "sourceLocation": {
@@ -486,9 +506,11 @@
   },
   {
     "name": "AnkhCommandPlanDiagnostic",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/planning.ts",
     "sourceLocation": {
@@ -535,9 +557,11 @@
   },
   {
     "name": "AnkhCommandPlanStep",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/planning.ts",
     "sourceLocation": {
@@ -619,9 +643,11 @@
   },
   {
     "name": "AnkhConfirmationResult",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/confirmationResult.ts",
     "sourceLocation": {
@@ -639,9 +665,11 @@
   },
   {
     "name": "AnkhDiscoveredPackage",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/discovery.ts",
     "sourceLocation": {
@@ -697,9 +725,11 @@
   },
   {
     "name": "AnkhDiscoverySource",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/discovery.ts",
     "sourceLocation": {
@@ -717,9 +747,11 @@
   },
   {
     "name": "AnkhInputValueCandidates",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/inputResolution.ts",
     "sourceLocation": {
@@ -766,9 +798,11 @@
   },
   {
     "name": "AnkhInputValueOrigin",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/inputResolution.ts",
     "sourceLocation": {
@@ -786,9 +820,11 @@
   },
   {
     "name": "AnkhLoadedProvider",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/providerManifestLoader.ts",
     "sourceLocation": {
@@ -844,9 +880,11 @@
   },
   {
     "name": "AnkhMetadataDiscoveryDiagnostic",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/discovery.ts",
     "sourceLocation": {
@@ -909,9 +947,11 @@
   },
   {
     "name": "AnkhMetadataDiscoveryResult",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/discovery.ts",
     "sourceLocation": {
@@ -947,9 +987,11 @@
   },
   {
     "name": "AnkhPackageRegistry",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/packageRegistry.ts",
     "sourceLocation": {
@@ -991,9 +1033,11 @@
   },
   {
     "name": "AnkhPlanningContext",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/planning.ts",
     "sourceLocation": {
@@ -1072,9 +1116,11 @@
   },
   {
     "name": "AnkhPlanningHandler",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/planning.ts",
     "sourceLocation": {
@@ -1092,9 +1138,11 @@
   },
   {
     "name": "AnkhPlanningHandlerBinding",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/planning.ts",
     "sourceLocation": {
@@ -1129,9 +1177,11 @@
   },
   {
     "name": "AnkhPlanningRequest",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/planning.ts",
     "sourceLocation": {
@@ -1182,9 +1232,11 @@
   },
   {
     "name": "AnkhProviderManifestDiagnostic",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/providerManifestLoader.ts",
     "sourceLocation": {
@@ -1252,9 +1304,11 @@
   },
   {
     "name": "AnkhProviderRegistry",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/providerRegistry.ts",
     "sourceLocation": {
@@ -1319,9 +1373,11 @@
   },
   {
     "name": "AnkhResolvedInputValue",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/inputResolution.ts",
     "sourceLocation": {
@@ -1356,9 +1412,11 @@
   },
   {
     "name": "AnkhResolvedProviderCommand",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/providerRegistry.ts",
     "sourceLocation": {
@@ -1401,9 +1459,11 @@
   },
   {
     "name": "AnkhRuntimeCommandProvider",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/execution.ts",
     "sourceLocation": {
@@ -1474,9 +1534,11 @@
   },
   {
     "name": "createCommandInteraction",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/createCommandInteraction.ts",
     "sourceLocation": {
@@ -1510,9 +1572,11 @@
   },
   {
     "name": "createDefaultCommandContext",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/commandContext.ts",
     "sourceLocation": {
@@ -1539,9 +1603,11 @@
   },
   {
     "name": "createPackageRegistry",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/packageRegistry.ts",
     "sourceLocation": {
@@ -1576,9 +1642,11 @@
   },
   {
     "name": "createProviderRegistry",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/providerRegistry.ts",
     "sourceLocation": {
@@ -1613,9 +1681,11 @@
   },
   {
     "name": "discoverAnkhPackages",
+    "title": null,
     "description": "Discover Ankh package metadata from the current project and any additional package roots.",
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/discovery.ts",
     "sourceLocation": {
@@ -1648,10 +1718,34 @@
     "structuredRows": []
   },
   {
+    "name": "DiscoverAnkhPackagesFn",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/cli/index.ts",
+    "sourceLocation": {
+      "filePath": "src/cli/index.ts",
+      "line": 46,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/cli/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "isHelpToken",
+    "title": null,
     "description": "Return whether a token requests conventional CLI help.",
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/parser.ts",
     "sourceLocation": {
@@ -1683,9 +1777,11 @@
   },
   {
     "name": "loadProviderManifests",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/providerManifestLoader.ts",
     "sourceLocation": {
@@ -1719,10 +1815,34 @@
     "structuredRows": []
   },
   {
-    "name": "LoadProviderManifestsResult",
+    "name": "LoadProviderManifestsFn",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/cli/index.ts",
+    "sourceLocation": {
+      "filePath": "src/cli/index.ts",
+      "line": 50,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/cli/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "LoadProviderManifestsResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/providerManifestLoader.ts",
     "sourceLocation": {
@@ -1758,9 +1878,11 @@
   },
   {
     "name": "parseArgv",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/parser.ts",
     "sourceLocation": {
@@ -1794,9 +1916,11 @@
   },
   {
     "name": "ParsedCliRequest",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/parser.ts",
     "sourceLocation": {
@@ -1814,9 +1938,11 @@
   },
   {
     "name": "renderProviderHelp",
+    "title": null,
     "description": "Render provider help from one manifest for both the Ankh router and standalone provider CLIs.\n\nKeep this shared help runtime in `@ankhorage/ankh` for now; TODO: extract it into a dedicated CLI\npackage once the provider-facing API is stable.",
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/help.ts",
     "sourceLocation": {
@@ -1850,9 +1976,11 @@
   },
   {
     "name": "RenderProviderHelpOptions",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/help.ts",
     "sourceLocation": {
@@ -1892,9 +2020,11 @@
   },
   {
     "name": "resolveAnkhInputValue",
+    "title": null,
     "description": "Resolve one user-facing value with canonical Ankh precedence.\n\nThe precedence is explicit override, CLI, environment, then provider default.\nUndefined, null, empty, and whitespace-only strings are treated as absent.",
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/features/input-resolution/application/resolveAnkhInputValue.ts",
     "sourceLocation": {
@@ -1929,9 +2059,11 @@
   },
   {
     "name": "runCli",
+    "title": null,
     "description": "Run the root Ankh CLI against the official remote provider catalog.",
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/cli/index.ts",
     "sourceLocation": {
@@ -1940,10 +2072,12 @@
       "column": 1
     },
     "exportPaths": [
+      "src/cli/index.ts",
       "src/index.ts"
     ],
     "relatedSymbols": [
-      "AnkhCliRunResult"
+      "AnkhCliRunResult",
+      "RunCliOptions"
     ],
     "signatures": [
       {
@@ -1967,6 +2101,77 @@
       }
     ],
     "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "RunCliOptions",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/cli/index.ts",
+    "sourceLocation": {
+      "filePath": "src/cli/index.ts",
+      "line": 54,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/cli/index.ts"
+    ],
+    "relatedSymbols": [
+      "AnkhCommandContext",
+      "AnkhPackageRegistry",
+      "AnkhProviderRegistry",
+      "DiscoverAnkhPackagesFn",
+      "LoadProviderManifestsFn"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "context",
+        "kind": "property",
+        "type": "AnkhCommandContext | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "discoverPackages",
+        "kind": "property",
+        "type": "DiscoverAnkhPackagesFn | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "loadProviders",
+        "kind": "property",
+        "type": "LoadProviderManifestsFn | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "providerRegistry",
+        "kind": "property",
+        "type": "AnkhProviderRegistry | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "providerRuntime",
+        "kind": "property",
+        "type": "AnkhProviderRuntime | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "registry",
+        "kind": "property",
+        "type": "AnkhPackageRegistry | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
     "structuredRows": []
   }
 ]

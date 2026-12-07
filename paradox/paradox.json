@@ -1,9 +1,13 @@
 {
-  "packageName": "@ankhorage/ankh",
+  "packageName": "Ankh",
   "packageId": "@ankhorage/ankh",
-  "description": "Bun-first root CLI front door for Ankhorage provider commands.",
-  "collaborators": null,
-  "donation": null,
+  "description": "Provides the Bun-first root command-line front door for discovering, planning, and dispatching independently released Ankh runtime providers.",
+  "purpose": "Give users one stable CLI entrypoint while keeping domain behavior and provider ownership in standalone packages.",
+  "productDocumentation": null,
+  "collaborators": true,
+  "donation": {
+    "account": "ankhorage"
+  },
   "badges": [
     {
       "id": "license",
@@ -50,39 +54,81 @@
     {
       "id": "tests",
       "label": "tests",
-      "value": "checked",
-      "color": "0a7f3f"
+      "value": "configured",
+      "color": "6f42c1"
     },
     {
       "id": "docs",
-      "label": "docs",
-      "value": "paradox",
-      "color": "0f766e"
+      "label": "paradox",
+      "value": "warnings",
+      "color": "ca8a04"
     }
   ],
   "usage": {
     "packageName": "@ankhorage/ankh",
-    "commands": [
-      {
-        "name": "ankh",
-        "command": "bunx @ankhorage/ankh"
-      }
-    ]
+    "command": null
   },
-  "readmeUsageDescription": null,
-  "readmeUsage": [
+  "usageEntries": [
     {
-      "title": "Bootstrap status",
-      "description": "Bootstrap status\n\n`@ankhorage/ankh` is the root CLI front door and command bus for Ankhorage.\n\n`ankh --help`, provider help, planning, and dispatch all resolve providers through the same\ndynamic discovery path. Discovery combines providers installed alongside the running Ankh CLI\nwith the current package/workspace when present; a project-local package wins over an installed\npackage with the same package name.\n\nThere are no hard-coded provider categories. A package becomes available through its `ankh`\npackage metadata and valid provider module, and root help lists only providers resolved by that\nsame invocation.\n\nNo domain behavior belongs in the root CLI. Domain behavior stays in provider packages such as\ninfra, templates, studio, board, doctor, and devtools.\n\nRoot built-ins are help, planning, and version output. `ankh commands` is not a separate\nbootstrap command; the command overview belongs to root help.\n\n`ankh <category> --help` and `ankh <category> -h` render provider-backed package help using the\npackage description and complete command list without exposing capability or provider metadata.\nProvider manifests also feed the shared provider-help renderer exported by `@ankhorage/ankh` so\nstandalone CLIs do not need a second hand-maintained command list.\n\n`ankh <category> <command> ...args` performs basic direct dispatch to a loaded provider handler.\nThe root CLI stays a thin router: providers own option parsing, validation, output, and behavior.\n\n`ankh plan <category> <command>` asks a provider planning handler for an inspectable\n`AnkhCommandPlan` without executing provider command handlers. Use `--json` for stable\nmachine-readable output.\n\nProvider packages expose planning through optional `planningHandlers` on their\n`AnkhRuntimeCommandProvider` default export. Planning is a provider contract, not workflow\nexecution: the root CLI routes to provider planning handlers and renders returned plans, but it\ndoes not compose real workflows, create projects, run commands, or execute destructive steps.\n\n`ankh run ...` remains deferred until explicit execution semantics are designed.",
+      "area": "examples",
+      "title": "Basic Usage",
+      "description": "Ankh is the root CLI for Ankhorage provider commands.",
       "language": "ts",
-      "code": "import { runCli } from './cli/index.js';\n\nawait runCli(['--help']);",
-      "sourcePath": "src/readme-usage.ts"
+      "code": "await runCli(['--help']);",
+      "sourcePath": "examples/basic-usage/index.ts",
+      "isReadme": true,
+      "see": [],
+      "security": []
     }
   ],
-  "readmeCli": null,
-  "readmeConfig": null,
+  "exampleCount": 1,
+  "findings": [
+    {
+      "ruleId": "documentation.public-function.description",
+      "severity": "warning",
+      "message": "Exported function createDefaultCommandContext has no documentation description.",
+      "sourcePath": "src/commandContext.ts",
+      "line": 21
+    },
+    {
+      "ruleId": "documentation.public-function.description",
+      "severity": "warning",
+      "message": "Exported function createCommandInteraction has no documentation description.",
+      "sourcePath": "src/createCommandInteraction.ts",
+      "line": 3
+    },
+    {
+      "ruleId": "documentation.public-function.description",
+      "severity": "warning",
+      "message": "Exported function createPackageRegistry has no documentation description.",
+      "sourcePath": "src/packageRegistry.ts",
+      "line": 9
+    },
+    {
+      "ruleId": "documentation.public-function.description",
+      "severity": "warning",
+      "message": "Exported function parseArgv has no documentation description.",
+      "sourcePath": "src/parser.ts",
+      "line": 25
+    },
+    {
+      "ruleId": "documentation.public-function.description",
+      "severity": "warning",
+      "message": "Exported function loadProviderManifests has no documentation description.",
+      "sourcePath": "src/providerManifestLoader.ts",
+      "line": 38
+    },
+    {
+      "ruleId": "documentation.public-function.description",
+      "severity": "warning",
+      "message": "Exported function createProviderRegistry has no documentation description.",
+      "sourcePath": "src/providerRegistry.ts",
+      "line": 31
+    }
+  ],
   "config": null,
   "entrypoints": [
+    "src/cli/index.ts",
     "src/index.ts"
   ],
   "modules": [
@@ -91,14 +137,6 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": []
-    },
-    {
-      "path": "paradox.config.ts",
-      "isEntrypoint": false,
-      "dependencies": [],
-      "exports": [
-        "default"
-      ]
     },
     {
       "path": "src/bin.ts",
@@ -110,7 +148,7 @@
     },
     {
       "path": "src/cli/index.ts",
-      "isEntrypoint": false,
+      "isEntrypoint": true,
       "dependencies": [
         "src/commandContext.ts",
         "src/discovery.ts",
@@ -861,9 +899,11 @@
   "exports": [
     {
       "name": "AnkhCliRunResult",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "type",
       "modulePath": "src/commandContext.ts",
       "sourceLocation": {
@@ -889,9 +929,11 @@
     },
     {
       "name": "AnkhCommandContext",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "type",
       "modulePath": "src/commandContext.ts",
       "sourceLocation": {
@@ -954,9 +996,11 @@
     },
     {
       "name": "AnkhCommandExecutionContext",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "type",
       "modulePath": "src/execution.ts",
       "sourceLocation": {
@@ -1035,9 +1079,11 @@
     },
     {
       "name": "AnkhCommandExecutionRequest",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "type",
       "modulePath": "src/execution.ts",
       "sourceLocation": {
@@ -1088,9 +1134,11 @@
     },
     {
       "name": "AnkhCommandExecutionResult",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "type",
       "modulePath": "src/execution.ts",
       "sourceLocation": {
@@ -1116,9 +1164,11 @@
     },
     {
       "name": "AnkhCommandHandler",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "unknown",
       "modulePath": "src/execution.ts",
       "sourceLocation": {
@@ -1136,9 +1186,11 @@
     },
     {
       "name": "AnkhCommandHandlerBinding",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "type",
       "modulePath": "src/execution.ts",
       "sourceLocation": {
@@ -1173,9 +1225,11 @@
     },
     {
       "name": "AnkhCommandInteraction",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "type",
       "modulePath": "src/commandInteraction.ts",
       "sourceLocation": {
@@ -1210,9 +1264,11 @@
     },
     {
       "name": "AnkhCommandListing",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "type",
       "modulePath": "src/providerRegistry.ts",
       "sourceLocation": {
@@ -1287,9 +1343,11 @@
     },
     {
       "name": "AnkhCommandPlan",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "type",
       "modulePath": "src/planning.ts",
       "sourceLocation": {
@@ -1346,9 +1404,11 @@
     },
     {
       "name": "AnkhCommandPlanDiagnostic",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "type",
       "modulePath": "src/planning.ts",
       "sourceLocation": {
@@ -1395,9 +1455,11 @@
     },
     {
       "name": "AnkhCommandPlanStep",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "type",
       "modulePath": "src/planning.ts",
       "sourceLocation": {
@@ -1479,9 +1541,11 @@
     },
     {
       "name": "AnkhConfirmationResult",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "unknown",
       "modulePath": "src/confirmationResult.ts",
       "sourceLocation": {
@@ -1499,9 +1563,11 @@
     },
     {
       "name": "AnkhDiscoveredPackage",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "type",
       "modulePath": "src/discovery.ts",
       "sourceLocation": {
@@ -1557,9 +1623,11 @@
     },
     {
       "name": "AnkhDiscoverySource",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "unknown",
       "modulePath": "src/discovery.ts",
       "sourceLocation": {
@@ -1577,9 +1645,11 @@
     },
     {
       "name": "AnkhInputValueCandidates",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "type",
       "modulePath": "src/types/inputResolution.ts",
       "sourceLocation": {
@@ -1626,9 +1696,11 @@
     },
     {
       "name": "AnkhInputValueOrigin",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "unknown",
       "modulePath": "src/types/inputResolution.ts",
       "sourceLocation": {
@@ -1646,9 +1718,11 @@
     },
     {
       "name": "AnkhLoadedProvider",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "type",
       "modulePath": "src/providerManifestLoader.ts",
       "sourceLocation": {
@@ -1704,9 +1778,11 @@
     },
     {
       "name": "AnkhMetadataDiscoveryDiagnostic",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "type",
       "modulePath": "src/discovery.ts",
       "sourceLocation": {
@@ -1769,9 +1845,11 @@
     },
     {
       "name": "AnkhMetadataDiscoveryResult",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "type",
       "modulePath": "src/discovery.ts",
       "sourceLocation": {
@@ -1807,9 +1885,11 @@
     },
     {
       "name": "AnkhPackageRegistry",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "type",
       "modulePath": "src/packageRegistry.ts",
       "sourceLocation": {
@@ -1851,9 +1931,11 @@
     },
     {
       "name": "AnkhPlanningContext",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "type",
       "modulePath": "src/planning.ts",
       "sourceLocation": {
@@ -1932,9 +2014,11 @@
     },
     {
       "name": "AnkhPlanningHandler",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "unknown",
       "modulePath": "src/planning.ts",
       "sourceLocation": {
@@ -1952,9 +2036,11 @@
     },
     {
       "name": "AnkhPlanningHandlerBinding",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "type",
       "modulePath": "src/planning.ts",
       "sourceLocation": {
@@ -1989,9 +2075,11 @@
     },
     {
       "name": "AnkhPlanningRequest",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "type",
       "modulePath": "src/planning.ts",
       "sourceLocation": {
@@ -2042,9 +2130,11 @@
     },
     {
       "name": "AnkhProviderManifestDiagnostic",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "type",
       "modulePath": "src/providerManifestLoader.ts",
       "sourceLocation": {
@@ -2112,9 +2202,11 @@
     },
     {
       "name": "AnkhProviderRegistry",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "type",
       "modulePath": "src/providerRegistry.ts",
       "sourceLocation": {
@@ -2179,9 +2271,11 @@
     },
     {
       "name": "AnkhResolvedInputValue",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "type",
       "modulePath": "src/types/inputResolution.ts",
       "sourceLocation": {
@@ -2216,9 +2310,11 @@
     },
     {
       "name": "AnkhResolvedProviderCommand",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "type",
       "modulePath": "src/providerRegistry.ts",
       "sourceLocation": {
@@ -2261,9 +2357,11 @@
     },
     {
       "name": "AnkhRuntimeCommandProvider",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "type",
       "modulePath": "src/execution.ts",
       "sourceLocation": {
@@ -2334,9 +2432,11 @@
     },
     {
       "name": "createCommandInteraction",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "function",
       "modulePath": "src/createCommandInteraction.ts",
       "sourceLocation": {
@@ -2370,9 +2470,11 @@
     },
     {
       "name": "createDefaultCommandContext",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "function",
       "modulePath": "src/commandContext.ts",
       "sourceLocation": {
@@ -2399,9 +2501,11 @@
     },
     {
       "name": "createPackageRegistry",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "function",
       "modulePath": "src/packageRegistry.ts",
       "sourceLocation": {
@@ -2436,9 +2540,11 @@
     },
     {
       "name": "createProviderRegistry",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "function",
       "modulePath": "src/providerRegistry.ts",
       "sourceLocation": {
@@ -2473,9 +2579,11 @@
     },
     {
       "name": "discoverAnkhPackages",
+      "title": null,
       "description": "Discover Ankh package metadata from the current project and any additional package roots.",
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "function",
       "modulePath": "src/discovery.ts",
       "sourceLocation": {
@@ -2508,10 +2616,34 @@
       "structuredRows": []
     },
     {
+      "name": "DiscoverAnkhPackagesFn",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/cli/index.ts",
+      "sourceLocation": {
+        "filePath": "src/cli/index.ts",
+        "line": 46,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/cli/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "isHelpToken",
+      "title": null,
       "description": "Return whether a token requests conventional CLI help.",
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "function",
       "modulePath": "src/parser.ts",
       "sourceLocation": {
@@ -2543,9 +2675,11 @@
     },
     {
       "name": "loadProviderManifests",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "function",
       "modulePath": "src/providerManifestLoader.ts",
       "sourceLocation": {
@@ -2579,10 +2713,34 @@
       "structuredRows": []
     },
     {
-      "name": "LoadProviderManifestsResult",
+      "name": "LoadProviderManifestsFn",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/cli/index.ts",
+      "sourceLocation": {
+        "filePath": "src/cli/index.ts",
+        "line": 50,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/cli/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "LoadProviderManifestsResult",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
       "kind": "type",
       "modulePath": "src/providerManifestLoader.ts",
       "sourceLocation": {
@@ -2618,9 +2776,11 @@
     },
     {
       "name": "parseArgv",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "function",
       "modulePath": "src/parser.ts",
       "sourceLocation": {
@@ -2654,9 +2814,11 @@
     },
     {
       "name": "ParsedCliRequest",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "unknown",
       "modulePath": "src/parser.ts",
       "sourceLocation": {
@@ -2674,9 +2836,11 @@
     },
     {
       "name": "renderProviderHelp",
+      "title": null,
       "description": "Render provider help from one manifest for both the Ankh router and standalone provider CLIs.\n\nKeep this shared help runtime in `@ankhorage/ankh` for now; TODO: extract it into a dedicated CLI\npackage once the provider-facing API is stable.",
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "function",
       "modulePath": "src/help.ts",
       "sourceLocation": {
@@ -2710,9 +2874,11 @@
     },
     {
       "name": "RenderProviderHelpOptions",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "type",
       "modulePath": "src/help.ts",
       "sourceLocation": {
@@ -2752,9 +2918,11 @@
     },
     {
       "name": "resolveAnkhInputValue",
+      "title": null,
       "description": "Resolve one user-facing value with canonical Ankh precedence.\n\nThe precedence is explicit override, CLI, environment, then provider default.\nUndefined, null, empty, and whitespace-only strings are treated as absent.",
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "function",
       "modulePath": "src/features/input-resolution/application/resolveAnkhInputValue.ts",
       "sourceLocation": {
@@ -2789,9 +2957,11 @@
     },
     {
       "name": "runCli",
+      "title": null,
       "description": "Run the root Ankh CLI against the official remote provider catalog.",
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "function",
       "modulePath": "src/cli/index.ts",
       "sourceLocation": {
@@ -2800,10 +2970,12 @@
         "column": 1
       },
       "exportPaths": [
+        "src/cli/index.ts",
         "src/index.ts"
       ],
       "relatedSymbols": [
-        "AnkhCliRunResult"
+        "AnkhCliRunResult",
+        "RunCliOptions"
       ],
       "signatures": [
         {
@@ -2828,6 +3000,77 @@
       ],
       "members": [],
       "structuredRows": []
+    },
+    {
+      "name": "RunCliOptions",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/cli/index.ts",
+      "sourceLocation": {
+        "filePath": "src/cli/index.ts",
+        "line": 54,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/cli/index.ts"
+      ],
+      "relatedSymbols": [
+        "AnkhCommandContext",
+        "AnkhPackageRegistry",
+        "AnkhProviderRegistry",
+        "DiscoverAnkhPackagesFn",
+        "LoadProviderManifestsFn"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "context",
+          "kind": "property",
+          "type": "AnkhCommandContext | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "discoverPackages",
+          "kind": "property",
+          "type": "DiscoverAnkhPackagesFn | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "loadProviders",
+          "kind": "property",
+          "type": "LoadProviderManifestsFn | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "providerRegistry",
+          "kind": "property",
+          "type": "AnkhProviderRegistry | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "providerRuntime",
+          "kind": "property",
+          "type": "AnkhProviderRuntime | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "registry",
+          "kind": "property",
+          "type": "AnkhPackageRegistry | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
     }
   ],
   "components": [],
@@ -2835,6 +3078,8 @@
     {
       "name": "runCli",
       "description": "Run the root Ankh CLI against the official remote provider catalog.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
         "line": 80,
@@ -2844,6 +3089,8 @@
     {
       "name": "renderCatalogRootHelp",
       "description": "Render cwd-independent root help from the official provider catalog.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
         "line": 126,
@@ -2853,6 +3100,8 @@
     {
       "name": "renderCatalogCategoryHelp",
       "description": "Render provider help after resolving exactly one official provider package.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
         "line": 200,
@@ -2862,6 +3111,8 @@
     {
       "name": "dispatchProviderPlan",
       "description": "Plan a provider command after resolving its official package on demand.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
         "line": 232,
@@ -2871,6 +3122,8 @@
     {
       "name": "dispatchProviderCommand",
       "description": "Dispatch a provider command after resolving its official package on demand.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
         "line": 309,
@@ -2880,6 +3133,8 @@
     {
       "name": "resolveCategoryCliState",
       "description": "Resolve one category from injected test state or the official remote catalog and package cache.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
         "line": 372,
@@ -2889,6 +3144,8 @@
     {
       "name": "resolveExplicitDiscoveredCliState",
       "description": "Resolve an explicitly injected package-discovery function without enabling cwd discovery by default.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
         "line": 446,
@@ -2898,6 +3155,8 @@
     {
       "name": "resolveInjectedCliState",
       "description": "Resolve explicitly injected package/provider registries used by deterministic callers and tests.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
         "line": 474,
@@ -2907,6 +3166,8 @@
     {
       "name": "writeProviderUnavailable",
       "description": "Render provider diagnostics when a resolved package does not yield a usable provider.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
         "line": 484,
@@ -2916,6 +3177,8 @@
     {
       "name": "parsePlanRequest",
       "description": "Parse plan flags while preserving the provider command path.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
         "line": 505,
@@ -2925,6 +3188,8 @@
     {
       "name": "renderPlanUsage",
       "description": "Render plan usage guidance.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
         "line": 520,
@@ -2934,6 +3199,8 @@
     {
       "name": "renderRunDeferred",
       "description": "Render the deferred run-command guidance.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
         "line": 529,
@@ -2943,6 +3210,8 @@
     {
       "name": "renderPlanningFailure",
       "description": "Render an unexpected planning handler failure.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
         "line": 539,
@@ -2952,6 +3221,8 @@
     {
       "name": "renderCommandName",
       "description": "Render a fully qualified command name.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
         "line": 554,
@@ -2961,6 +3232,8 @@
     {
       "name": "getErrorMessage",
       "description": "Convert an unknown failure to a stable CLI message.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
         "line": 559,
@@ -2970,6 +3243,8 @@
     {
       "name": "createDefaultCommandContext",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/commandContext.ts",
         "line": 21,
@@ -2979,6 +3254,8 @@
     {
       "name": "createCommandInteraction",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/createCommandInteraction.ts",
         "line": 3,
@@ -2988,6 +3265,8 @@
     {
       "name": "createDefaultCommandInteraction",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/defaultCommandInteraction.ts",
         "line": 6,
@@ -2997,6 +3276,8 @@
     {
       "name": "askProcess",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/defaultCommandInteraction.ts",
         "line": 14,
@@ -3006,6 +3287,8 @@
     {
       "name": "discoverAnkhPackages",
       "description": "Discover Ankh package metadata from the current project and any additional package roots.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/discovery.ts",
         "line": 50,
@@ -3015,6 +3298,8 @@
     {
       "name": "collectDiscoveryCandidates",
       "description": "Collect project-local candidates before installation-level candidates so local packages override\ninstalled packages with the same package name.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/discovery.ts",
         "line": 105,
@@ -3024,6 +3309,8 @@
     {
       "name": "addCandidate",
       "description": "Add one normalized discovery candidate unless the same package.json path was already collected.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/discovery.ts",
         "line": 163,
@@ -3033,6 +3320,8 @@
     {
       "name": "collectDuplicateMetadataDiagnostics",
       "description": "Report category and capability collisions across the final discovered package set.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/discovery.ts",
         "line": 183,
@@ -3042,6 +3331,8 @@
     {
       "name": "resolveExecutableCommand",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/execution.ts",
         "line": 62,
@@ -3051,6 +3342,8 @@
     {
       "name": "validateProviderHandlers",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/execution.ts",
         "line": 135,
@@ -3060,6 +3353,8 @@
     {
       "name": "createExecutionDiagnostic",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/execution.ts",
         "line": 263,
@@ -3069,6 +3364,8 @@
     {
       "name": "getCommandPath",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/execution.ts",
         "line": 281,
@@ -3078,6 +3375,8 @@
     {
       "name": "getCommandPathKey",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/execution.ts",
         "line": 292,
@@ -3087,6 +3386,8 @@
     {
       "name": "isRecord",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/execution.ts",
         "line": 296,
@@ -3096,6 +3397,8 @@
     {
       "name": "isCommandHandler",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/execution.ts",
         "line": 300,
@@ -3105,6 +3408,8 @@
     {
       "name": "readPackagePresentation",
       "description": "Read the human-facing package description and repository URL used by CLI help.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/help/readPackagePresentation.ts",
         "line": 7,
@@ -3114,6 +3419,8 @@
     {
       "name": "getNonEmptyString",
       "description": "Return a trimmed non-empty string or `null`.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/help/readPackagePresentation.ts",
         "line": 41,
@@ -3123,6 +3430,8 @@
     {
       "name": "getRepositoryUrl",
       "description": "Normalize npm package repository metadata to a browser-friendly repository URL.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/help/readPackagePresentation.ts",
         "line": 53,
@@ -3132,6 +3441,8 @@
     {
       "name": "getAnkhorageRepositoryUrlFromPath",
       "description": "Derive the conventional Ankhorage repository URL from an installed scoped package path.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/help/readPackagePresentation.ts",
         "line": 67,
@@ -3141,6 +3452,8 @@
     {
       "name": "normalizeRepositoryUrl",
       "description": "Remove npm Git transport decoration from a repository URL.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/help/readPackagePresentation.ts",
         "line": 82,
@@ -3150,6 +3463,8 @@
     {
       "name": "isRecord",
       "description": "Narrow an unknown JSON value to a record.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/help/readPackagePresentation.ts",
         "line": 95,
@@ -3159,6 +3474,8 @@
     {
       "name": "resolveAnkhInputValue",
       "description": "Resolve one user-facing value with canonical Ankh precedence.\n\nThe precedence is explicit override, CLI, environment, then provider default.\nUndefined, null, empty, and whitespace-only strings are treated as absent.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/input-resolution/application/resolveAnkhInputValue.ts",
         "line": 13,
@@ -3168,6 +3485,8 @@
     {
       "name": "normalizeCandidate",
       "description": "Normalize one precedence candidate without letting blank values mask lower-priority sources.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/input-resolution/application/resolveAnkhInputValue.ts",
         "line": 32,
@@ -3177,6 +3496,8 @@
     {
       "name": "createBunProviderPackageStore",
       "description": "Create the provider package cache backed by Bun package installation.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createBunProviderPackageStore.ts",
         "line": 27,
@@ -3186,6 +3507,8 @@
     {
       "name": "resolveVersionCacheRoot",
       "description": "Resolve the isolated cache project for one provider package and exact version.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createBunProviderPackageStore.ts",
         "line": 70,
@@ -3195,6 +3518,8 @@
     {
       "name": "readCachedProviderAsync",
       "description": "Read and validate an exact provider version already present in the Ankh package cache.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createBunProviderPackageStore.ts",
         "line": 75,
@@ -3204,6 +3529,8 @@
     {
       "name": "ensureCacheProjectAsync",
       "description": "Ensure the private provider-cache directory is a valid Bun package project.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createBunProviderPackageStore.ts",
         "line": 115,
@@ -3213,6 +3540,8 @@
     {
       "name": "runProcess",
       "description": "Run Bun and capture installation errors without forwarding package-manager noise to the CLI.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createBunProviderPackageStore.ts",
         "line": 132,
@@ -3222,6 +3551,8 @@
     {
       "name": "metadataMatchesCatalog",
       "description": "Verify cached package metadata still matches the remotely declared catalog contract.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createBunProviderPackageStore.ts",
         "line": 148,
@@ -3231,6 +3562,8 @@
     {
       "name": "isNodeError",
       "description": "Narrow an unknown value to a Node filesystem error.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createBunProviderPackageStore.ts",
         "line": 164,
@@ -3240,6 +3573,8 @@
     {
       "name": "isRecord",
       "description": "Narrow an unknown JSON value to a non-array object.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createBunProviderPackageStore.ts",
         "line": 169,
@@ -3249,6 +3584,8 @@
     {
       "name": "createFileConsumerProviderManifestSource",
       "description": "Create the filesystem adapter that reads the invoking consumer package manifest.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts",
         "line": 8,
@@ -3258,6 +3595,8 @@
     {
       "name": "isValidNpmPackageName",
       "description": "Validate package-name segments before using them in a filesystem path.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts",
         "line": 57,
@@ -3267,6 +3606,8 @@
     {
       "name": "isRecord",
       "description": "Narrow an unknown JSON value to a non-array object.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts",
         "line": 68,
@@ -3276,6 +3617,8 @@
     {
       "name": "createFileProviderCatalogStore",
       "description": "Create a JSON-file cache for the remotely discovered provider catalog.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createFileProviderCatalogStore.ts",
         "line": 15,
@@ -3285,6 +3628,8 @@
     {
       "name": "parseSnapshot",
       "description": "Validate a cached provider catalog snapshot before it can drive the CLI.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createFileProviderCatalogStore.ts",
         "line": 37,
@@ -3294,6 +3639,8 @@
     {
       "name": "parseEntry",
       "description": "Validate one cached catalog entry without trusting arbitrary JSON.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createFileProviderCatalogStore.ts",
         "line": 51,
@@ -3303,6 +3650,8 @@
     {
       "name": "isProviderReference",
       "description": "Validate package-relative provider references in cached metadata.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createFileProviderCatalogStore.ts",
         "line": 87,
@@ -3312,6 +3661,8 @@
     {
       "name": "isNodeError",
       "description": "Narrow an unknown value to a Node filesystem error.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createFileProviderCatalogStore.ts",
         "line": 92,
@@ -3321,6 +3672,8 @@
     {
       "name": "isRecord",
       "description": "Narrow an unknown JSON value to a non-array object.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createFileProviderCatalogStore.ts",
         "line": 97,
@@ -3330,6 +3683,8 @@
     {
       "name": "createGitHubProviderCatalogSource",
       "description": "Create the GitHub-backed source for the official Ankhorage provider catalog.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts",
         "line": 28,
@@ -3339,6 +3694,8 @@
     {
       "name": "readRepositoriesAsync",
       "description": "Read all public repositories in the provider organization.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts",
         "line": 92,
@@ -3348,6 +3705,8 @@
     {
       "name": "parseRepository",
       "description": "Parse the GitHub fields required for provider metadata discovery.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts",
         "line": 138,
@@ -3357,6 +3716,8 @@
     {
       "name": "readProviderEntryAsync",
       "description": "Resolve one repository candidate to the latest published npm provider metadata.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts",
         "line": 160,
@@ -3366,6 +3727,8 @@
     {
       "name": "readPublishedProviderEntryAsync",
       "description": "Read the latest published npm manifest so catalog state is always installable.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts",
         "line": 188,
@@ -3375,6 +3738,8 @@
     {
       "name": "readRemoteJsonAsync",
       "description": "Fetch and parse one remote JSON source with timeout, bounded retries, and sanitized diagnostics.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts",
         "line": 222,
@@ -3384,6 +3749,8 @@
     {
       "name": "fetchWithTimeoutAsync",
       "description": "Invoke fetch and consume its response under one abortable deadline.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts",
         "line": 290,
@@ -3393,6 +3760,8 @@
     {
       "name": "toError",
       "description": "Convert an unknown fetch rejection into the Error boundary used by request diagnostics.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts",
         "line": 329,
@@ -3402,6 +3771,8 @@
     {
       "name": "mapInBatchesAsync",
       "description": "Process asynchronous operations in fixed-size batches without unbounded remote work.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts",
         "line": 334,
@@ -3411,6 +3782,8 @@
     {
       "name": "sleepAsync",
       "description": "Delay a retry without retaining timers after the retry has begun.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts",
         "line": 348,
@@ -3420,6 +3793,8 @@
     {
       "name": "discardResponseBodyAsync",
       "description": "Discard a retryable response body before the following request opens another connection.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts",
         "line": 353,
@@ -3429,6 +3804,8 @@
     {
       "name": "retryDelayMs",
       "description": "Calculate a jittered retry delay while honoring explicit server retry guidance.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts",
         "line": 362,
@@ -3438,6 +3815,8 @@
     {
       "name": "readServerRetryDelayMs",
       "description": "Read Retry-After or GitHub rate-limit reset delays from a response.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts",
         "line": 379,
@@ -3447,6 +3826,8 @@
     {
       "name": "isRetryableResponse",
       "description": "Identify HTTP responses that can recover without changing provider metadata.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts",
         "line": 394,
@@ -3456,6 +3837,8 @@
     {
       "name": "isTransientRequestError",
       "description": "Identify connection and timeout errors that can be retried safely.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts",
         "line": 406,
@@ -3465,6 +3848,8 @@
     {
       "name": "isTransientError",
       "description": "Identify transient transport codes and the two observed Bun connection messages.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts",
         "line": 414,
@@ -3474,6 +3859,8 @@
     {
       "name": "requestErrorCategory",
       "description": "Categorize a request failure without including raw error details in user-facing diagnostics.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts",
         "line": 424,
@@ -3483,6 +3870,8 @@
     {
       "name": "requestFailureError",
       "description": "Create a concise diagnostic that identifies the failed catalog source and retry state.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts",
         "line": 429,
@@ -3492,6 +3881,8 @@
     {
       "name": "isCatalogRequestError",
       "description": "Identify failures already sanitized for provider-catalog diagnostics.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts",
         "line": 444,
@@ -3501,6 +3892,8 @@
     {
       "name": "validateCatalogUniqueness",
       "description": "Reject ambiguous categories or conflicting canonical capabilities in the remote catalog.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts",
         "line": 468,
@@ -3510,6 +3903,8 @@
     {
       "name": "readNonEmptyString",
       "description": "Read a trimmed non-empty string.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts",
         "line": 500,
@@ -3519,6 +3914,8 @@
     {
       "name": "isRecord",
       "description": "Narrow an unknown JSON value to a non-array object.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts",
         "line": 507,
@@ -3528,6 +3925,8 @@
     {
       "name": "createNpmProviderReleaseSource",
       "description": "Create the npm adapter that resolves one explicitly selected published provider release.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createNpmProviderReleaseSource.ts",
         "line": 7,
@@ -3537,6 +3936,8 @@
     {
       "name": "resolveConsumerProviderEntryAsync",
       "description": "Resolve a catalog provider to the exact version explicitly selected by its consumer.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/application/use-cases/resolveConsumerProviderEntryAsync.ts",
         "line": 13,
@@ -3546,6 +3947,8 @@
     {
       "name": "resolveInstalledCaretVersionAsync",
       "description": "Resolve a compatible caret to the consumer's installed immutable provider identity.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/application/use-cases/resolveConsumerProviderEntryAsync.ts",
         "line": 41,
@@ -3555,6 +3958,8 @@
     {
       "name": "readSelectedVersion",
       "description": "Read one unambiguous provider version from supported consumer dependency declarations.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/application/use-cases/resolveConsumerProviderEntryAsync.ts",
         "line": 68,
@@ -3564,6 +3969,8 @@
     {
       "name": "isExactVersion",
       "description": "Recognize a registry version without permitting tags, ranges, paths, or workspace protocols.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/application/use-cases/resolveConsumerProviderEntryAsync.ts",
         "line": 90,
@@ -3573,6 +3980,8 @@
     {
       "name": "isRecord",
       "description": "Narrow an unknown JSON value to a non-array object.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/application/use-cases/resolveConsumerProviderEntryAsync.ts",
         "line": 97,
@@ -3582,6 +3991,8 @@
     {
       "name": "resolveProviderCatalogAsync",
       "description": "Resolve the official provider catalog from cache or GitHub with stale-cache fallback.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/application/use-cases/resolveProviderCatalogAsync.ts",
         "line": 8,
@@ -3591,6 +4002,8 @@
     {
       "name": "createProviderRuntime",
       "description": "Compose the production provider runtime around GitHub discovery and the private Ankh cache.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/composition/createProviderRuntime.ts",
         "line": 14,
@@ -3600,6 +4013,8 @@
     {
       "name": "parsePublishedProviderEntry",
       "description": "Parse one published npm package into validated Ankh provider catalog metadata.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/domain/parsePublishedProviderEntry.ts",
         "line": 7,
@@ -3609,6 +4024,8 @@
     {
       "name": "parseAnkhMetadata",
       "description": "Parse canonical provider metadata from an npm package manifest.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/domain/parsePublishedProviderEntry.ts",
         "line": 29,
@@ -3618,6 +4035,8 @@
     {
       "name": "resolveProviderReference",
       "description": "Resolve an explicit provider reference or the package CLI export.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/domain/parsePublishedProviderEntry.ts",
         "line": 48,
@@ -3627,6 +4046,8 @@
     {
       "name": "resolvePackageCliExport",
       "description": "Resolve the canonical CLI export as a package-relative provider reference.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/domain/parsePublishedProviderEntry.ts",
         "line": 60,
@@ -3636,6 +4057,8 @@
     {
       "name": "readNonEmptyString",
       "description": "Read a trimmed non-empty string.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/domain/parsePublishedProviderEntry.ts",
         "line": 76,
@@ -3645,6 +4068,8 @@
     {
       "name": "isRecord",
       "description": "Narrow an unknown JSON value to a non-array object.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/domain/parsePublishedProviderEntry.ts",
         "line": 81,
@@ -3654,6 +4079,8 @@
     {
       "name": "renderRootHelp",
       "description": "Render root CLI help from the official provider catalog.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/help.ts",
         "line": 19,
@@ -3663,6 +4090,8 @@
     {
       "name": "renderCategoryHelp",
       "description": "Render package-level help with its package description and complete command list.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/help.ts",
         "line": 41,
@@ -3672,6 +4101,8 @@
     {
       "name": "renderProviderHelp",
       "description": "Render provider help from one manifest for both the Ankh router and standalone provider CLIs.\n\nKeep this shared help runtime in `@ankhorage/ankh` for now; TODO: extract it into a dedicated CLI\npackage once the provider-facing API is stable.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/help.ts",
         "line": 62,
@@ -3681,6 +4112,8 @@
     {
       "name": "renderProviderManifestDiagnostics",
       "description": "Render provider manifest diagnostics.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/help.ts",
         "line": 96,
@@ -3690,6 +4123,8 @@
     {
       "name": "renderExecutionDiagnostics",
       "description": "Render command execution diagnostics.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/help.ts",
         "line": 103,
@@ -3699,6 +4134,8 @@
     {
       "name": "renderCategoryProviderUnavailable",
       "description": "Render an unavailable provider message.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/help.ts",
         "line": 110,
@@ -3708,6 +4145,8 @@
     {
       "name": "renderProviderCatalogFailure",
       "description": "Render an unexpected remote provider catalog failure.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/help.ts",
         "line": 118,
@@ -3717,6 +4156,8 @@
     {
       "name": "renderProviderPackageResolutionFailure",
       "description": "Render an unexpected provider package cache/install failure.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/help.ts",
         "line": 123,
@@ -3726,6 +4167,8 @@
     {
       "name": "renderDiscoveryFailure",
       "description": "Render an unexpected package discovery failure for explicitly injected discovery callers.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/help.ts",
         "line": 135,
@@ -3735,6 +4178,8 @@
     {
       "name": "renderProviderLoadFailure",
       "description": "Render an unexpected provider loading failure.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/help.ts",
         "line": 143,
@@ -3744,6 +4189,8 @@
     {
       "name": "renderUnknownCategory",
       "description": "Render an unknown category message.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/help.ts",
         "line": 150,
@@ -3753,6 +4200,8 @@
     {
       "name": "renderUnknownCommand",
       "description": "Render an unknown root command message.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/help.ts",
         "line": 155,
@@ -3762,6 +4211,8 @@
     {
       "name": "renderUnknownProviderCommand",
       "description": "Render an unknown provider command message.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/help.ts",
         "line": 160,
@@ -3771,6 +4222,8 @@
     {
       "name": "renderCommandExecutionFailure",
       "description": "Render a provider command execution failure.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/help.ts",
         "line": 172,
@@ -3780,6 +4233,8 @@
     {
       "name": "renderDiagnostics",
       "description": "Render a diagnostic collection with a shared heading.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/help.ts",
         "line": 187,
@@ -3789,6 +4244,8 @@
     {
       "name": "renderCommandRows",
       "description": "Render aligned CLI command rows.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/help.ts",
         "line": 210,
@@ -3798,6 +4255,8 @@
     {
       "name": "renderFullCommandPath",
       "description": "Render a fully qualified provider command path.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/help.ts",
         "line": 219,
@@ -3807,6 +4266,8 @@
     {
       "name": "getErrorMessage",
       "description": "Convert an unknown error to its CLI message.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/help.ts",
         "line": 224,
@@ -3816,6 +4277,8 @@
     {
       "name": "readAnkhPackageMetadata",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/packageMetadata.ts",
         "line": 27,
@@ -3825,6 +4288,8 @@
     {
       "name": "validateAnkhMetadata",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/packageMetadata.ts",
         "line": 143,
@@ -3834,6 +4299,8 @@
     {
       "name": "resolveAnkhProviderReference",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/packageMetadata.ts",
         "line": 250,
@@ -3843,6 +4310,8 @@
     {
       "name": "resolvePackageCliExport",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/packageMetadata.ts",
         "line": 295,
@@ -3852,6 +4321,8 @@
     {
       "name": "getPackageName",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/packageMetadata.ts",
         "line": 318,
@@ -3861,6 +4332,8 @@
     {
       "name": "isProviderReference",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/packageMetadata.ts",
         "line": 327,
@@ -3870,6 +4343,8 @@
     {
       "name": "isRecord",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/packageMetadata.ts",
         "line": 331,
@@ -3879,6 +4354,8 @@
     {
       "name": "createDiagnostic",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/packageMetadata.ts",
         "line": 344,
@@ -3888,6 +4365,8 @@
     {
       "name": "createPackageRegistry",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/packageRegistry.ts",
         "line": 9,
@@ -3897,6 +4376,8 @@
     {
       "name": "isHelpToken",
       "description": "Return whether a token requests conventional CLI help.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/parser.ts",
         "line": 18,
@@ -3906,6 +4387,8 @@
     {
       "name": "parseArgv",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/parser.ts",
         "line": 25,
@@ -3915,6 +4398,8 @@
     {
       "name": "resolvePlannableCommand",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/planning.ts",
         "line": 77,
@@ -3924,6 +4409,8 @@
     {
       "name": "hasCommandPlanErrors",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/planning.ts",
         "line": 133,
@@ -3933,6 +4420,8 @@
     {
       "name": "renderCommandPlan",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/planning.ts",
         "line": 137,
@@ -3942,6 +4431,8 @@
     {
       "name": "renderCommandPlanJson",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/planning.ts",
         "line": 173,
@@ -3951,6 +4442,8 @@
     {
       "name": "renderPlanningDiagnostics",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/planning.ts",
         "line": 177,
@@ -3960,6 +4453,8 @@
     {
       "name": "validateProviderPlanningHandlers",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/planning.ts",
         "line": 199,
@@ -3969,6 +4464,8 @@
     {
       "name": "getPlanningBinding",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/planning.ts",
         "line": 258,
@@ -3978,6 +4475,8 @@
     {
       "name": "createDiagnostic",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/planning.ts",
         "line": 306,
@@ -3987,6 +4486,8 @@
     {
       "name": "getDiagnosticMessage",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/planning.ts",
         "line": 354,
@@ -3996,6 +4497,8 @@
     {
       "name": "getCommandPath",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/planning.ts",
         "line": 358,
@@ -4005,6 +4508,8 @@
     {
       "name": "getCommandPathKey",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/planning.ts",
         "line": 369,
@@ -4014,6 +4519,8 @@
     {
       "name": "isPlanningHandler",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/planning.ts",
         "line": 373,
@@ -4023,6 +4530,8 @@
     {
       "name": "isRecord",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/planning.ts",
         "line": 377,
@@ -4032,6 +4541,8 @@
     {
       "name": "renderDependencyList",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/planning.ts",
         "line": 381,
@@ -4041,6 +4552,8 @@
     {
       "name": "renderDiagnosticScope",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/planning.ts",
         "line": 385,
@@ -4050,6 +4563,8 @@
     {
       "name": "renderPlanDiagnostic",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/planning.ts",
         "line": 395,
@@ -4059,6 +4574,8 @@
     {
       "name": "loadProviderManifests",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/providerManifestLoader.ts",
         "line": 38,
@@ -4068,6 +4585,8 @@
     {
       "name": "validateProviderManifest",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/providerManifestLoader.ts",
         "line": 127,
@@ -4077,6 +4596,8 @@
     {
       "name": "validateCapabilities",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/providerManifestLoader.ts",
         "line": 267,
@@ -4086,6 +4607,8 @@
     {
       "name": "validateCommands",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/providerManifestLoader.ts",
         "line": 352,
@@ -4095,6 +4618,8 @@
     {
       "name": "validateCommand",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/providerManifestLoader.ts",
         "line": 405,
@@ -4104,6 +4629,8 @@
     {
       "name": "validateCommandSelectors",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/providerManifestLoader.ts",
         "line": 534,
@@ -4113,6 +4640,8 @@
     {
       "name": "getCommandPathKey",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/providerManifestLoader.ts",
         "line": 620,
@@ -4122,6 +4651,8 @@
     {
       "name": "renderCommandPath",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/providerManifestLoader.ts",
         "line": 624,
@@ -4131,6 +4662,8 @@
     {
       "name": "getCommandPath",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/providerManifestLoader.ts",
         "line": 628,
@@ -4140,6 +4673,8 @@
     {
       "name": "getCapabilityId",
       "description": "Read one canonical capability identifier from untrusted command metadata.",
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/providerManifestLoader.ts",
         "line": 641,
@@ -4149,6 +4684,8 @@
     {
       "name": "getOptionalStringArray",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/providerManifestLoader.ts",
         "line": 645,
@@ -4158,6 +4695,8 @@
     {
       "name": "getNonEmptyString",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/providerManifestLoader.ts",
         "line": 666,
@@ -4167,6 +4706,8 @@
     {
       "name": "isRecord",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/providerManifestLoader.ts",
         "line": 675,
@@ -4176,6 +4717,8 @@
     {
       "name": "isPathInsidePackageRoot",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/providerManifestLoader.ts",
         "line": 679,
@@ -4185,6 +4728,8 @@
     {
       "name": "getErrorMessage",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/providerManifestLoader.ts",
         "line": 690,
@@ -4194,6 +4739,8 @@
     {
       "name": "createDiagnostic",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/providerManifestLoader.ts",
         "line": 706,
@@ -4203,6 +4750,8 @@
     {
       "name": "createProviderRegistry",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/providerRegistry.ts",
         "line": 31,
@@ -4212,6 +4761,8 @@
     {
       "name": "createCommandListing",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/providerRegistry.ts",
         "line": 114,
@@ -4221,6 +4772,8 @@
     {
       "name": "matchesCommandPath",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/providerRegistry.ts",
         "line": 130,
@@ -4230,6 +4783,8 @@
     {
       "name": "findWorkspaceRoots",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/workspace.ts",
         "line": 11,
@@ -4239,6 +4794,8 @@
     {
       "name": "findWorkspacePackageJsonFiles",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/workspace.ts",
         "line": 42,
@@ -4248,6 +4805,8 @@
     {
       "name": "findInstalledAnkhoragePackageJsonFiles",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/workspace.ts",
         "line": 64,
@@ -4257,6 +4816,8 @@
     {
       "name": "getWorkspacePatterns",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/workspace.ts",
         "line": 87,
@@ -4266,6 +4827,8 @@
     {
       "name": "getPatternsFromPackageJson",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/workspace.ts",
         "line": 115,
@@ -4275,6 +4838,8 @@
     {
       "name": "hasWorkspaceField",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/workspace.ts",
         "line": 142,
@@ -4284,6 +4849,8 @@
     {
       "name": "readPackageJson",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/workspace.ts",
         "line": 146,
@@ -4293,6 +4860,8 @@
     {
       "name": "fileExists",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/workspace.ts",
         "line": 158,
@@ -4302,6 +4871,8 @@
     {
       "name": "getAncestorDirectories",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/workspace.ts",
         "line": 167,
@@ -4311,6 +4882,8 @@
     {
       "name": "normalizeWorkspacePattern",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/workspace.ts",
         "line": 183,
@@ -4320,6 +4893,8 @@
     {
       "name": "isRecord",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/workspace.ts",
         "line": 188,
@@ -4623,11 +5198,6 @@
         "fromPath": "src/providerRegistry.ts",
         "toPath": "src/providerManifestLoader.ts",
         "sourcePath": "src/providerRegistry.ts"
-      },
-      {
-        "fromPath": "src/readme-usage.ts",
-        "toPath": "src/cli/index.ts",
-        "sourcePath": "src/readme-usage.ts"
       },
       {
         "fromPath": "tests/binProcess.test.ts",
@@ -5242,12 +5812,6 @@
     ],
     "calls": [
       {
-        "fromSymbol": "paradox.config.ts",
-        "toSymbol": "defineParadoxConfig",
-        "callExpression": "defineParadoxConfig",
-        "sourcePath": "paradox.config.ts"
-      },
-      {
         "fromSymbol": "src/bin.ts",
         "toSymbol": "runCli",
         "callExpression": "runCli",
@@ -5846,12 +6410,6 @@
         "toSymbol": "matchesCommandPath",
         "callExpression": "matchesCommandPath",
         "sourcePath": "src/providerRegistry.ts"
-      },
-      {
-        "fromSymbol": "src/readme-usage.ts",
-        "toSymbol": "runCli",
-        "callExpression": "runCli",
-        "sourcePath": "src/readme-usage.ts"
       },
       {
         "fromSymbol": "findWorkspaceRoots",
@@ -9396,6 +9954,36 @@
         "fromSymbol": "AnkhResolvedInputValue",
         "toType": "AnkhInputValueOrigin",
         "sourcePath": "src/types/inputResolution.ts"
+      },
+      {
+        "fromSymbol": "RunCliOptions",
+        "toType": "AnkhCommandContext",
+        "sourcePath": "src/cli/index.ts"
+      },
+      {
+        "fromSymbol": "RunCliOptions",
+        "toType": "AnkhPackageRegistry",
+        "sourcePath": "src/cli/index.ts"
+      },
+      {
+        "fromSymbol": "RunCliOptions",
+        "toType": "AnkhProviderRegistry",
+        "sourcePath": "src/cli/index.ts"
+      },
+      {
+        "fromSymbol": "RunCliOptions",
+        "toType": "AnkhProviderRuntime",
+        "sourcePath": "src/cli/index.ts"
+      },
+      {
+        "fromSymbol": "RunCliOptions",
+        "toType": "DiscoverAnkhPackagesFn",
+        "sourcePath": "src/cli/index.ts"
+      },
+      {
+        "fromSymbol": "RunCliOptions",
+        "toType": "LoadProviderManifestsFn",
+        "sourcePath": "src/cli/index.ts"
       }
     ],
     "componentComposition": []

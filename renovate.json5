@@ -1,4 +1,4 @@
-/***
+/**
  * Repository configuration
  *
  * Loads the canonical Ankhorage dependency-update policy from its default branch.

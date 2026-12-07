@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>@ankhorage/ankh • Paradox</title>
+    <title>Ankh • Paradox</title>
     <style>
       :root {
         color-scheme: light;
@@ -115,8 +115,9 @@
     <div class="layout">
       <aside class="sidebar">
         <p class="muted">Generated with Paradox</p>
-        <h1>@ankhorage/ankh</h1>
-        <p>Bun-first root CLI front door for Ankhorage provider commands.</p>
+        <h1>Ankh</h1>
+        <p>Provides the Bun-first root command-line front door for discovering, planning, and dispatching independently released Ankh runtime providers.</p>
+        <p>Give users one stable CLI entrypoint while keeping domain behavior and provider ownership in standalone packages.</p>
         <input id="search" class="search" type="search" placeholder="Search current view" />
         <nav aria-label="Documentation sections">
           <ul class="nav-list">
@@ -261,17 +262,56 @@
     <section class="panel">
       <h2>Package overview</h2>
       <div class="summary">
-        <div><strong>44</strong><span class="muted">public exports</span></div>
+        <div><strong>47</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>64</strong><span class="muted">modules</span></div>
-        <div><strong>1</strong><span class="muted">entrypoints</span></div>
+        <div><strong>63</strong><span class="muted">modules</span></div>
+        <div><strong>2</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
       <ul class="meta-list">
-        <li><code>src/index.ts</code></li>
+        <li><code>src/cli/index.ts</code></li><li><code>src/index.ts</code></li>
       </ul>
     </section>
+
+    <section class="panel" data-search="usage  Basic Usage Ankh is the root CLI for Ankhorage provider commands. examples/basic-usage/index.ts">
+    <h2>Usage</h2>
     
+    <article class="item" data-search="Basic Usage Ankh is the root CLI for Ankhorage provider commands. examples/basic-usage/index.ts">
+    <h3>Basic Usage</h3>
+    <p class="muted"><code>examples/basic-usage/index.ts</code></p>
+    <p>Ankh is the root CLI for Ankhorage provider commands.</p>
+    
+    <pre>await runCli([&#39;--help&#39;]);</pre>
+  </article>
+  </section>
+    <section class="panel">
+    <h2>Policy findings</h2>
+    <article class="item" data-search="documentation.public-function.description warning Exported function createDefaultCommandContext has no documentation description. src/commandContext.ts">
+          <h3>documentation.public-function.description</h3>
+          <p><strong>warning</strong> — Exported function createDefaultCommandContext has no documentation description.</p>
+          <p class="muted"><code>src/commandContext.ts:21</code></p>
+        </article><article class="item" data-search="documentation.public-function.description warning Exported function createCommandInteraction has no documentation description. src/createCommandInteraction.ts">
+          <h3>documentation.public-function.description</h3>
+          <p><strong>warning</strong> — Exported function createCommandInteraction has no documentation description.</p>
+          <p class="muted"><code>src/createCommandInteraction.ts:3</code></p>
+        </article><article class="item" data-search="documentation.public-function.description warning Exported function createPackageRegistry has no documentation description. src/packageRegistry.ts">
+          <h3>documentation.public-function.description</h3>
+          <p><strong>warning</strong> — Exported function createPackageRegistry has no documentation description.</p>
+          <p class="muted"><code>src/packageRegistry.ts:9</code></p>
+        </article><article class="item" data-search="documentation.public-function.description warning Exported function parseArgv has no documentation description. src/parser.ts">
+          <h3>documentation.public-function.description</h3>
+          <p><strong>warning</strong> — Exported function parseArgv has no documentation description.</p>
+          <p class="muted"><code>src/parser.ts:25</code></p>
+        </article><article class="item" data-search="documentation.public-function.description warning Exported function loadProviderManifests has no documentation description. src/providerManifestLoader.ts">
+          <h3>documentation.public-function.description</h3>
+          <p><strong>warning</strong> — Exported function loadProviderManifests has no documentation description.</p>
+          <p class="muted"><code>src/providerManifestLoader.ts:38</code></p>
+        </article><article class="item" data-search="documentation.public-function.description warning Exported function createProviderRegistry has no documentation description. src/providerRegistry.ts">
+          <h3>documentation.public-function.description</h3>
+          <p><strong>warning</strong> — Exported function createProviderRegistry has no documentation description.</p>
+          <p class="muted"><code>src/providerRegistry.ts:31</code></p>
+        </article>
+  </section>
     <section class="panel">
       <h2>Modules</h2>
       <article class="item" data-search="package.json">
@@ -279,11 +319,6 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
-  </article><article class="item" data-search="paradox.config.ts default">
-    <h3>paradox.config.ts</h3>
-    <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>default</code></p>
   </article><article class="item" data-search="src/bin.ts src/cli/index.ts">
     <h3>src/bin.ts</h3>
     <p class="muted">Referenced module</p>
@@ -291,7 +326,7 @@
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="src/cli/index.ts src/commandContext.ts src/discovery.ts src/execution.ts src/features/help/readPackagePresentation.ts src/features/providers/composition/createProviderRuntime.ts src/help.ts src/packageRegistry.ts src/parser.ts src/planning.ts src/providerManifestLoader.ts src/providerRegistry.ts src/types/providers.ts DiscoverAnkhPackagesFn LoadProviderManifestsFn runCli RunCliOptions">
     <h3>src/cli/index.ts</h3>
-    <p class="muted">Referenced module</p>
+    <p class="muted">Configured entrypoint</p>
     <p><strong>Dependencies:</strong> <code>src/commandContext.ts</code>, <code>src/discovery.ts</code>, <code>src/execution.ts</code>, <code>src/features/help/readPackagePresentation.ts</code>, <code>src/features/providers/composition/createProviderRuntime.ts</code>, <code>src/help.ts</code>, <code>src/packageRegistry.ts</code>, <code>src/parser.ts</code>, <code>src/planning.ts</code>, <code>src/providerManifestLoader.ts</code>, <code>src/providerRegistry.ts</code>, <code>src/types/providers.ts</code></p>
     <p><strong>Exports:</strong> <code>DiscoverAnkhPackagesFn</code>, <code>LoadProviderManifestsFn</code>, <code>runCli</code>, <code>RunCliOptions</code></p>
   </article><article class="item" data-search="src/commandContext.ts package.json src/commandInteraction.ts src/defaultCommandInteraction.ts AnkhCliRunResult AnkhCommandContext createDefaultCommandContext">
@@ -601,12 +636,34 @@
       
             <section>
               <h3>src/cli/index.ts</h3>
-              <article class="item" id="symbol-runcli" data-search="runCli function src/cli/index.ts Run the root Ankh CLI against the official remote provider catalog. AnkhCliRunResult (argv: readonly string[], options?: RunCliOptions) =&gt; Promise&lt;AnkhCliRunResult&gt;">
+              <article class="item" id="symbol-discoverankhpackagesfn" data-search="DiscoverAnkhPackagesFn  unknown src/cli/index.ts ">
+    <h4>DiscoverAnkhPackagesFn</h4>
+    
+    <p class="muted">unknown • <code>src/cli/index.ts:46:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/cli/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
+  </article><article class="item" id="symbol-loadprovidermanifestsfn" data-search="LoadProviderManifestsFn  unknown src/cli/index.ts ">
+    <h4>LoadProviderManifestsFn</h4>
+    
+    <p class="muted">unknown • <code>src/cli/index.ts:50:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/cli/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
+  </article><article class="item" id="symbol-runcli" data-search="runCli  function src/cli/index.ts Run the root Ankh CLI against the official remote provider catalog. AnkhCliRunResult RunCliOptions (argv: readonly string[], options?: RunCliOptions) =&gt; Promise&lt;AnkhCliRunResult&gt;">
     <h4>runCli</h4>
+    
     <p class="muted">function • <code>src/cli/index.ts:80:1</code></p>
     <p>Run the root Ankh CLI against the official remote provider catalog.</p>
-    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AnkhCliRunResult</li></ul></div>
+    
+    <p><strong>Export paths:</strong> <code>src/cli/index.ts</code>, <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AnkhCliRunResult</li><li class="chip">RunCliOptions</li></ul></div>
     <div>
         <h5>Signature</h5>
         <pre>(argv: readonly string[], options?: RunCliOptions) =&gt; Promise&lt;AnkhCliRunResult&gt;</pre>
@@ -629,13 +686,66 @@
         <p><strong>Returns:</strong> <code>Promise&lt;AnkhCliRunResult&gt;</code></p>
       </div>
     
+  </article><article class="item" id="symbol-runclioptions" data-search="RunCliOptions  type src/cli/index.ts  AnkhCommandContext AnkhPackageRegistry AnkhProviderRegistry DiscoverAnkhPackagesFn LoadProviderManifestsFn">
+    <h4>RunCliOptions</h4>
+    
+    <p class="muted">type • <code>src/cli/index.ts:54:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/cli/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AnkhCommandContext</li><li class="chip">AnkhPackageRegistry</li><li class="chip">AnkhProviderRegistry</li><li class="chip">DiscoverAnkhPackagesFn</li><li class="chip">LoadProviderManifestsFn</li></ul></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>context</code></td>
+            <td>property</td>
+            <td><code>AnkhCommandContext | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>discoverPackages</code></td>
+            <td>property</td>
+            <td><code>DiscoverAnkhPackagesFn | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>loadProviders</code></td>
+            <td>property</td>
+            <td><code>LoadProviderManifestsFn | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>providerRegistry</code></td>
+            <td>property</td>
+            <td><code>AnkhProviderRegistry | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>providerRuntime</code></td>
+            <td>property</td>
+            <td><code>AnkhProviderRuntime | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>registry</code></td>
+            <td>property</td>
+            <td><code>AnkhPackageRegistry | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
   </article>
             </section>
             <section>
               <h3>src/commandContext.ts</h3>
-              <article class="item" id="symbol-ankhclirunresult" data-search="AnkhCliRunResult type src/commandContext.ts ">
+              <article class="item" id="symbol-ankhclirunresult" data-search="AnkhCliRunResult  type src/commandContext.ts ">
     <h4>AnkhCliRunResult</h4>
+    
     <p class="muted">type • <code>src/commandContext.ts:14:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
@@ -652,9 +762,11 @@
           </tr>
     </tbody>
   </table>
-  </article><article class="item" id="symbol-ankhcommandcontext" data-search="AnkhCommandContext type src/commandContext.ts  AnkhCommandInteraction">
+  </article><article class="item" id="symbol-ankhcommandcontext" data-search="AnkhCommandContext  type src/commandContext.ts  AnkhCommandInteraction">
     <h4>AnkhCommandContext</h4>
+    
     <p class="muted">type • <code>src/commandContext.ts:5:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AnkhCommandInteraction</li></ul></div>
@@ -701,9 +813,11 @@
           </tr>
     </tbody>
   </table>
-  </article><article class="item" id="symbol-createdefaultcommandcontext" data-search="createDefaultCommandContext function src/commandContext.ts  AnkhCommandContext () =&gt; AnkhCommandContext">
+  </article><article class="item" id="symbol-createdefaultcommandcontext" data-search="createDefaultCommandContext  function src/commandContext.ts  AnkhCommandContext () =&gt; AnkhCommandContext">
     <h4>createDefaultCommandContext</h4>
+    
     <p class="muted">function • <code>src/commandContext.ts:21:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AnkhCommandContext</li></ul></div>
@@ -718,9 +832,11 @@
             </section>
             <section>
               <h3>src/commandInteraction.ts</h3>
-              <article class="item" id="symbol-ankhcommandinteraction" data-search="AnkhCommandInteraction type src/commandInteraction.ts  AnkhConfirmationResult">
+              <article class="item" id="symbol-ankhcommandinteraction" data-search="AnkhCommandInteraction  type src/commandInteraction.ts  AnkhConfirmationResult">
     <h4>AnkhCommandInteraction</h4>
+    
     <p class="muted">type • <code>src/commandInteraction.ts:3:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AnkhConfirmationResult</li></ul></div>
@@ -747,9 +863,11 @@
             </section>
             <section>
               <h3>src/confirmationResult.ts</h3>
-              <article class="item" id="symbol-ankhconfirmationresult" data-search="AnkhConfirmationResult unknown src/confirmationResult.ts ">
+              <article class="item" id="symbol-ankhconfirmationresult" data-search="AnkhConfirmationResult  unknown src/confirmationResult.ts ">
     <h4>AnkhConfirmationResult</h4>
+    
     <p class="muted">unknown • <code>src/confirmationResult.ts:1:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
@@ -759,9 +877,11 @@
             </section>
             <section>
               <h3>src/createCommandInteraction.ts</h3>
-              <article class="item" id="symbol-createcommandinteraction" data-search="createCommandInteraction function src/createCommandInteraction.ts  AnkhCommandInteraction (options: { readonly interactive: boolean; readonly ask?: (prompt: string) =&gt; Promise&lt;string&gt;; }) =&gt; AnkhCommandInteraction">
+              <article class="item" id="symbol-createcommandinteraction" data-search="createCommandInteraction  function src/createCommandInteraction.ts  AnkhCommandInteraction (options: { readonly interactive: boolean; readonly ask?: (prompt: string) =&gt; Promise&lt;string&gt;; }) =&gt; AnkhCommandInteraction">
     <h4>createCommandInteraction</h4>
+    
     <p class="muted">function • <code>src/createCommandInteraction.ts:3:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AnkhCommandInteraction</li></ul></div>
@@ -786,9 +906,11 @@
             </section>
             <section>
               <h3>src/discovery.ts</h3>
-              <article class="item" id="symbol-ankhdiscoveredpackage" data-search="AnkhDiscoveredPackage type src/discovery.ts  AnkhDiscoverySource">
+              <article class="item" id="symbol-ankhdiscoveredpackage" data-search="AnkhDiscoveredPackage  type src/discovery.ts  AnkhDiscoverySource">
     <h4>AnkhDiscoveredPackage</h4>
+    
     <p class="muted">type • <code>src/discovery.ts:15:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AnkhDiscoverySource</li></ul></div>
@@ -829,17 +951,21 @@
           </tr>
     </tbody>
   </table>
-  </article><article class="item" id="symbol-ankhdiscoverysource" data-search="AnkhDiscoverySource unknown src/discovery.ts ">
+  </article><article class="item" id="symbol-ankhdiscoverysource" data-search="AnkhDiscoverySource  unknown src/discovery.ts ">
     <h4>AnkhDiscoverySource</h4>
+    
     <p class="muted">unknown • <code>src/discovery.ts:13:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
     
     
-  </article><article class="item" id="symbol-ankhmetadatadiscoverydiagnostic" data-search="AnkhMetadataDiscoveryDiagnostic type src/discovery.ts  AnkhDiscoverySource">
+  </article><article class="item" id="symbol-ankhmetadatadiscoverydiagnostic" data-search="AnkhMetadataDiscoveryDiagnostic  type src/discovery.ts  AnkhDiscoverySource">
     <h4>AnkhMetadataDiscoveryDiagnostic</h4>
+    
     <p class="muted">type • <code>src/discovery.ts:23:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AnkhDiscoverySource</li></ul></div>
@@ -886,9 +1012,11 @@
           </tr>
     </tbody>
   </table>
-  </article><article class="item" id="symbol-ankhmetadatadiscoveryresult" data-search="AnkhMetadataDiscoveryResult type src/discovery.ts  AnkhDiscoveredPackage AnkhMetadataDiscoveryDiagnostic">
+  </article><article class="item" id="symbol-ankhmetadatadiscoveryresult" data-search="AnkhMetadataDiscoveryResult  type src/discovery.ts  AnkhDiscoveredPackage AnkhMetadataDiscoveryDiagnostic">
     <h4>AnkhMetadataDiscoveryResult</h4>
+    
     <p class="muted">type • <code>src/discovery.ts:32:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AnkhDiscoveredPackage</li><li class="chip">AnkhMetadataDiscoveryDiagnostic</li></ul></div>
@@ -911,10 +1039,12 @@
           </tr>
     </tbody>
   </table>
-  </article><article class="item" id="symbol-discoverankhpackages" data-search="discoverAnkhPackages function src/discovery.ts Discover Ankh package metadata from the current project and any additional package roots. AnkhMetadataDiscoveryResult (options: DiscoverAnkhPackagesOptions) =&gt; Promise&lt;AnkhMetadataDiscoveryResult&gt;">
+  </article><article class="item" id="symbol-discoverankhpackages" data-search="discoverAnkhPackages  function src/discovery.ts Discover Ankh package metadata from the current project and any additional package roots. AnkhMetadataDiscoveryResult (options: DiscoverAnkhPackagesOptions) =&gt; Promise&lt;AnkhMetadataDiscoveryResult&gt;">
     <h4>discoverAnkhPackages</h4>
+    
     <p class="muted">function • <code>src/discovery.ts:50:1</code></p>
     <p>Discover Ankh package metadata from the current project and any additional package roots.</p>
+    
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AnkhMetadataDiscoveryResult</li></ul></div>
     <div>
@@ -938,9 +1068,11 @@
             </section>
             <section>
               <h3>src/execution.ts</h3>
-              <article class="item" id="symbol-ankhcommandexecutioncontext" data-search="AnkhCommandExecutionContext type src/execution.ts  AnkhCommandInteraction AnkhPackageRegistry AnkhProviderRegistry">
+              <article class="item" id="symbol-ankhcommandexecutioncontext" data-search="AnkhCommandExecutionContext  type src/execution.ts  AnkhCommandInteraction AnkhPackageRegistry AnkhProviderRegistry">
     <h4>AnkhCommandExecutionContext</h4>
+    
     <p class="muted">type • <code>src/execution.ts:13:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AnkhCommandInteraction</li><li class="chip">AnkhPackageRegistry</li><li class="chip">AnkhProviderRegistry</li></ul></div>
@@ -999,9 +1131,11 @@
           </tr>
     </tbody>
   </table>
-  </article><article class="item" id="symbol-ankhcommandexecutionrequest" data-search="AnkhCommandExecutionRequest type src/execution.ts  AnkhCommandExecutionContext AnkhCommandListing AnkhLoadedProvider">
+  </article><article class="item" id="symbol-ankhcommandexecutionrequest" data-search="AnkhCommandExecutionRequest  type src/execution.ts  AnkhCommandExecutionContext AnkhCommandListing AnkhLoadedProvider">
     <h4>AnkhCommandExecutionRequest</h4>
+    
     <p class="muted">type • <code>src/execution.ts:18:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AnkhCommandExecutionContext</li><li class="chip">AnkhCommandListing</li><li class="chip">AnkhLoadedProvider</li></ul></div>
@@ -1036,9 +1170,11 @@
           </tr>
     </tbody>
   </table>
-  </article><article class="item" id="symbol-ankhcommandexecutionresult" data-search="AnkhCommandExecutionResult type src/execution.ts ">
+  </article><article class="item" id="symbol-ankhcommandexecutionresult" data-search="AnkhCommandExecutionResult  type src/execution.ts ">
     <h4>AnkhCommandExecutionResult</h4>
+    
     <p class="muted">type • <code>src/execution.ts:25:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
@@ -1055,17 +1191,21 @@
           </tr>
     </tbody>
   </table>
-  </article><article class="item" id="symbol-ankhcommandhandler" data-search="AnkhCommandHandler unknown src/execution.ts ">
+  </article><article class="item" id="symbol-ankhcommandhandler" data-search="AnkhCommandHandler  unknown src/execution.ts ">
     <h4>AnkhCommandHandler</h4>
+    
     <p class="muted">unknown • <code>src/execution.ts:29:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
     
     
-  </article><article class="item" id="symbol-ankhcommandhandlerbinding" data-search="AnkhCommandHandlerBinding type src/execution.ts  AnkhCommandHandler">
+  </article><article class="item" id="symbol-ankhcommandhandlerbinding" data-search="AnkhCommandHandlerBinding  type src/execution.ts  AnkhCommandHandler">
     <h4>AnkhCommandHandlerBinding</h4>
+    
     <p class="muted">type • <code>src/execution.ts:33:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AnkhCommandHandler</li></ul></div>
@@ -1088,9 +1228,11 @@
           </tr>
     </tbody>
   </table>
-  </article><article class="item" id="symbol-ankhruntimecommandprovider" data-search="AnkhRuntimeCommandProvider type src/execution.ts  AnkhCommandHandlerBinding AnkhPlanningHandlerBinding">
+  </article><article class="item" id="symbol-ankhruntimecommandprovider" data-search="AnkhRuntimeCommandProvider  type src/execution.ts  AnkhCommandHandlerBinding AnkhPlanningHandlerBinding">
     <h4>AnkhRuntimeCommandProvider</h4>
+    
     <p class="muted">type • <code>src/execution.ts:38:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AnkhCommandHandlerBinding</li><li class="chip">AnkhPlanningHandlerBinding</li></ul></div>
@@ -1147,13 +1289,15 @@
             </section>
             <section>
               <h3>src/features/input-resolution/application/resolveAnkhInputValue.ts</h3>
-              <article class="item" id="symbol-resolveankhinputvalue" data-search="resolveAnkhInputValue function src/features/input-resolution/application/resolveAnkhInputValue.ts Resolve one user-facing value with canonical Ankh precedence.&#10;&#10;The precedence is explicit override, CLI, environment, then provider default.&#10;Undefined, null, empty, and whitespace-only strings are treated as absent. AnkhInputValueCandidates AnkhResolvedInputValue (candidates: AnkhInputValueCandidates) =&gt; AnkhResolvedInputValue | null">
+              <article class="item" id="symbol-resolveankhinputvalue" data-search="resolveAnkhInputValue  function src/features/input-resolution/application/resolveAnkhInputValue.ts Resolve one user-facing value with canonical Ankh precedence.&#10;&#10;The precedence is explicit override, CLI, environment, then provider default.&#10;Undefined, null, empty, and whitespace-only strings are treated as absent. AnkhInputValueCandidates AnkhResolvedInputValue (candidates: AnkhInputValueCandidates) =&gt; AnkhResolvedInputValue | null">
     <h4>resolveAnkhInputValue</h4>
+    
     <p class="muted">function • <code>src/features/input-resolution/application/resolveAnkhInputValue.ts:13:1</code></p>
     <p>Resolve one user-facing value with canonical Ankh precedence.
 
 The precedence is explicit override, CLI, environment, then provider default.
 Undefined, null, empty, and whitespace-only strings are treated as absent.</p>
+    
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AnkhInputValueCandidates</li><li class="chip">AnkhResolvedInputValue</li></ul></div>
     <div>
@@ -1177,13 +1321,15 @@ Undefined, null, empty, and whitespace-only strings are treated as absent.</p>
             </section>
             <section>
               <h3>src/help.ts</h3>
-              <article class="item" id="symbol-renderproviderhelp" data-search="renderProviderHelp function src/help.ts Render provider help from one manifest for both the Ankh router and standalone provider CLIs.&#10;&#10;Keep this shared help runtime in `@ankhorage/ankh` for now; TODO: extract it into a dedicated CLI&#10;package once the provider-facing API is stable. RenderProviderHelpOptions (options: RenderProviderHelpOptions) =&gt; string">
+              <article class="item" id="symbol-renderproviderhelp" data-search="renderProviderHelp  function src/help.ts Render provider help from one manifest for both the Ankh router and standalone provider CLIs.&#10;&#10;Keep this shared help runtime in `@ankhorage/ankh` for now; TODO: extract it into a dedicated CLI&#10;package once the provider-facing API is stable. RenderProviderHelpOptions (options: RenderProviderHelpOptions) =&gt; string">
     <h4>renderProviderHelp</h4>
+    
     <p class="muted">function • <code>src/help.ts:62:1</code></p>
     <p>Render provider help from one manifest for both the Ankh router and standalone provider CLIs.
 
 Keep this shared help runtime in `@ankhorage/ankh` for now; TODO: extract it into a dedicated CLI
 package once the provider-facing API is stable.</p>
+    
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">RenderProviderHelpOptions</li></ul></div>
     <div>
@@ -1203,9 +1349,11 @@ package once the provider-facing API is stable.</p>
         <p><strong>Returns:</strong> <code>string</code></p>
       </div>
     
-  </article><article class="item" id="symbol-renderproviderhelpoptions" data-search="RenderProviderHelpOptions type src/help.ts ">
+  </article><article class="item" id="symbol-renderproviderhelpoptions" data-search="RenderProviderHelpOptions  type src/help.ts ">
     <h4>RenderProviderHelpOptions</h4>
+    
     <p class="muted">type • <code>src/help.ts:12:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
@@ -1238,9 +1386,11 @@ package once the provider-facing API is stable.</p>
             </section>
             <section>
               <h3>src/packageRegistry.ts</h3>
-              <article class="item" id="symbol-ankhpackageregistry" data-search="AnkhPackageRegistry type src/packageRegistry.ts  AnkhDiscoveredPackage">
+              <article class="item" id="symbol-ankhpackageregistry" data-search="AnkhPackageRegistry  type src/packageRegistry.ts  AnkhDiscoveredPackage">
     <h4>AnkhPackageRegistry</h4>
+    
     <p class="muted">type • <code>src/packageRegistry.ts:3:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AnkhDiscoveredPackage</li></ul></div>
@@ -1269,9 +1419,11 @@ package once the provider-facing API is stable.</p>
           </tr>
     </tbody>
   </table>
-  </article><article class="item" id="symbol-createpackageregistry" data-search="createPackageRegistry function src/packageRegistry.ts  AnkhDiscoveredPackage AnkhPackageRegistry (packages?: readonly AnkhDiscoveredPackage[]) =&gt; AnkhPackageRegistry">
+  </article><article class="item" id="symbol-createpackageregistry" data-search="createPackageRegistry  function src/packageRegistry.ts  AnkhDiscoveredPackage AnkhPackageRegistry (packages?: readonly AnkhDiscoveredPackage[]) =&gt; AnkhPackageRegistry">
     <h4>createPackageRegistry</h4>
+    
     <p class="muted">function • <code>src/packageRegistry.ts:9:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AnkhDiscoveredPackage</li><li class="chip">AnkhPackageRegistry</li></ul></div>
@@ -1296,10 +1448,12 @@ package once the provider-facing API is stable.</p>
             </section>
             <section>
               <h3>src/parser.ts</h3>
-              <article class="item" id="symbol-ishelptoken" data-search="isHelpToken function src/parser.ts Return whether a token requests conventional CLI help. (value: string) =&gt; boolean">
+              <article class="item" id="symbol-ishelptoken" data-search="isHelpToken  function src/parser.ts Return whether a token requests conventional CLI help. (value: string) =&gt; boolean">
     <h4>isHelpToken</h4>
+    
     <p class="muted">function • <code>src/parser.ts:18:1</code></p>
     <p>Return whether a token requests conventional CLI help.</p>
+    
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
     <div>
@@ -1319,9 +1473,11 @@ package once the provider-facing API is stable.</p>
         <p><strong>Returns:</strong> <code>boolean</code></p>
       </div>
     
-  </article><article class="item" id="symbol-parseargv" data-search="parseArgv function src/parser.ts  ParsedCliRequest (argv: readonly string[]) =&gt; ParsedCliRequest">
+  </article><article class="item" id="symbol-parseargv" data-search="parseArgv  function src/parser.ts  ParsedCliRequest (argv: readonly string[]) =&gt; ParsedCliRequest">
     <h4>parseArgv</h4>
+    
     <p class="muted">function • <code>src/parser.ts:25:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">ParsedCliRequest</li></ul></div>
@@ -1342,9 +1498,11 @@ package once the provider-facing API is stable.</p>
         <p><strong>Returns:</strong> <code>ParsedCliRequest</code></p>
       </div>
     
-  </article><article class="item" id="symbol-parsedclirequest" data-search="ParsedCliRequest unknown src/parser.ts ">
+  </article><article class="item" id="symbol-parsedclirequest" data-search="ParsedCliRequest  unknown src/parser.ts ">
     <h4>ParsedCliRequest</h4>
+    
     <p class="muted">unknown • <code>src/parser.ts:1:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
@@ -1354,9 +1512,11 @@ package once the provider-facing API is stable.</p>
             </section>
             <section>
               <h3>src/planning.ts</h3>
-              <article class="item" id="symbol-ankhcommandplan" data-search="AnkhCommandPlan type src/planning.ts  AnkhCommandPlanDiagnostic AnkhCommandPlanStep">
+              <article class="item" id="symbol-ankhcommandplan" data-search="AnkhCommandPlan  type src/planning.ts  AnkhCommandPlanDiagnostic AnkhCommandPlanStep">
     <h4>AnkhCommandPlan</h4>
+    
     <p class="muted">type • <code>src/planning.ts:29:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AnkhCommandPlanDiagnostic</li><li class="chip">AnkhCommandPlanStep</li></ul></div>
@@ -1397,9 +1557,11 @@ package once the provider-facing API is stable.</p>
           </tr>
     </tbody>
   </table>
-  </article><article class="item" id="symbol-ankhcommandplandiagnostic" data-search="AnkhCommandPlanDiagnostic type src/planning.ts ">
+  </article><article class="item" id="symbol-ankhcommandplandiagnostic" data-search="AnkhCommandPlanDiagnostic  type src/planning.ts ">
     <h4>AnkhCommandPlanDiagnostic</h4>
+    
     <p class="muted">type • <code>src/planning.ts:10:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
@@ -1434,9 +1596,11 @@ package once the provider-facing API is stable.</p>
           </tr>
     </tbody>
   </table>
-  </article><article class="item" id="symbol-ankhcommandplanstep" data-search="AnkhCommandPlanStep type src/planning.ts ">
+  </article><article class="item" id="symbol-ankhcommandplanstep" data-search="AnkhCommandPlanStep  type src/planning.ts ">
     <h4>AnkhCommandPlanStep</h4>
+    
     <p class="muted">type • <code>src/planning.ts:17:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
@@ -1501,9 +1665,11 @@ package once the provider-facing API is stable.</p>
           </tr>
     </tbody>
   </table>
-  </article><article class="item" id="symbol-ankhplanningcontext" data-search="AnkhPlanningContext type src/planning.ts  AnkhCommandInteraction AnkhPackageRegistry AnkhProviderRegistry">
+  </article><article class="item" id="symbol-ankhplanningcontext" data-search="AnkhPlanningContext  type src/planning.ts  AnkhCommandInteraction AnkhPackageRegistry AnkhProviderRegistry">
     <h4>AnkhPlanningContext</h4>
+    
     <p class="muted">type • <code>src/planning.ts:37:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AnkhCommandInteraction</li><li class="chip">AnkhPackageRegistry</li><li class="chip">AnkhProviderRegistry</li></ul></div>
@@ -1562,17 +1728,21 @@ package once the provider-facing API is stable.</p>
           </tr>
     </tbody>
   </table>
-  </article><article class="item" id="symbol-ankhplanninghandler" data-search="AnkhPlanningHandler unknown src/planning.ts ">
+  </article><article class="item" id="symbol-ankhplanninghandler" data-search="AnkhPlanningHandler  unknown src/planning.ts ">
     <h4>AnkhPlanningHandler</h4>
+    
     <p class="muted">unknown • <code>src/planning.ts:49:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
     
     
-  </article><article class="item" id="symbol-ankhplanninghandlerbinding" data-search="AnkhPlanningHandlerBinding type src/planning.ts  AnkhPlanningHandler">
+  </article><article class="item" id="symbol-ankhplanninghandlerbinding" data-search="AnkhPlanningHandlerBinding  type src/planning.ts  AnkhPlanningHandler">
     <h4>AnkhPlanningHandlerBinding</h4>
+    
     <p class="muted">type • <code>src/planning.ts:53:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AnkhPlanningHandler</li></ul></div>
@@ -1595,9 +1765,11 @@ package once the provider-facing API is stable.</p>
           </tr>
     </tbody>
   </table>
-  </article><article class="item" id="symbol-ankhplanningrequest" data-search="AnkhPlanningRequest type src/planning.ts  AnkhCommandListing AnkhLoadedProvider AnkhPlanningContext">
+  </article><article class="item" id="symbol-ankhplanningrequest" data-search="AnkhPlanningRequest  type src/planning.ts  AnkhCommandListing AnkhLoadedProvider AnkhPlanningContext">
     <h4>AnkhPlanningRequest</h4>
+    
     <p class="muted">type • <code>src/planning.ts:42:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AnkhCommandListing</li><li class="chip">AnkhLoadedProvider</li><li class="chip">AnkhPlanningContext</li></ul></div>
@@ -1636,9 +1808,11 @@ package once the provider-facing API is stable.</p>
             </section>
             <section>
               <h3>src/providerManifestLoader.ts</h3>
-              <article class="item" id="symbol-ankhloadedprovider" data-search="AnkhLoadedProvider type src/providerManifestLoader.ts  AnkhDiscoveredPackage">
+              <article class="item" id="symbol-ankhloadedprovider" data-search="AnkhLoadedProvider  type src/providerManifestLoader.ts  AnkhDiscoveredPackage">
     <h4>AnkhLoadedProvider</h4>
+    
     <p class="muted">type • <code>src/providerManifestLoader.ts:25:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AnkhDiscoveredPackage</li></ul></div>
@@ -1679,9 +1853,11 @@ package once the provider-facing API is stable.</p>
           </tr>
     </tbody>
   </table>
-  </article><article class="item" id="symbol-ankhprovidermanifestdiagnostic" data-search="AnkhProviderManifestDiagnostic type src/providerManifestLoader.ts ">
+  </article><article class="item" id="symbol-ankhprovidermanifestdiagnostic" data-search="AnkhProviderManifestDiagnostic  type src/providerManifestLoader.ts ">
     <h4>AnkhProviderManifestDiagnostic</h4>
+    
     <p class="muted">type • <code>src/providerManifestLoader.ts:15:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
@@ -1734,9 +1910,11 @@ package once the provider-facing API is stable.</p>
           </tr>
     </tbody>
   </table>
-  </article><article class="item" id="symbol-loadprovidermanifests" data-search="loadProviderManifests function src/providerManifestLoader.ts  AnkhDiscoveredPackage LoadProviderManifestsResult (packages: readonly AnkhDiscoveredPackage[]) =&gt; Promise&lt;LoadProviderManifestsResult&gt;">
+  </article><article class="item" id="symbol-loadprovidermanifests" data-search="loadProviderManifests  function src/providerManifestLoader.ts  AnkhDiscoveredPackage LoadProviderManifestsResult (packages: readonly AnkhDiscoveredPackage[]) =&gt; Promise&lt;LoadProviderManifestsResult&gt;">
     <h4>loadProviderManifests</h4>
+    
     <p class="muted">function • <code>src/providerManifestLoader.ts:38:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AnkhDiscoveredPackage</li><li class="chip">LoadProviderManifestsResult</li></ul></div>
@@ -1757,9 +1935,11 @@ package once the provider-facing API is stable.</p>
         <p><strong>Returns:</strong> <code>Promise&lt;LoadProviderManifestsResult&gt;</code></p>
       </div>
     
-  </article><article class="item" id="symbol-loadprovidermanifestsresult" data-search="LoadProviderManifestsResult type src/providerManifestLoader.ts  AnkhLoadedProvider AnkhProviderManifestDiagnostic">
+  </article><article class="item" id="symbol-loadprovidermanifestsresult" data-search="LoadProviderManifestsResult  type src/providerManifestLoader.ts  AnkhLoadedProvider AnkhProviderManifestDiagnostic">
     <h4>LoadProviderManifestsResult</h4>
+    
     <p class="muted">type • <code>src/providerManifestLoader.ts:33:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AnkhLoadedProvider</li><li class="chip">AnkhProviderManifestDiagnostic</li></ul></div>
@@ -1786,9 +1966,11 @@ package once the provider-facing API is stable.</p>
             </section>
             <section>
               <h3>src/providerRegistry.ts</h3>
-              <article class="item" id="symbol-ankhcommandlisting" data-search="AnkhCommandListing type src/providerRegistry.ts ">
+              <article class="item" id="symbol-ankhcommandlisting" data-search="AnkhCommandListing  type src/providerRegistry.ts ">
     <h4>AnkhCommandListing</h4>
+    
     <p class="muted">type • <code>src/providerRegistry.ts:5:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
@@ -1847,9 +2029,11 @@ package once the provider-facing API is stable.</p>
           </tr>
     </tbody>
   </table>
-  </article><article class="item" id="symbol-ankhproviderregistry" data-search="AnkhProviderRegistry type src/providerRegistry.ts  AnkhCommandListing AnkhLoadedProvider AnkhResolvedProviderCommand">
+  </article><article class="item" id="symbol-ankhproviderregistry" data-search="AnkhProviderRegistry  type src/providerRegistry.ts  AnkhCommandListing AnkhLoadedProvider AnkhResolvedProviderCommand">
     <h4>AnkhProviderRegistry</h4>
+    
     <p class="muted">type • <code>src/providerRegistry.ts:22:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AnkhCommandListing</li><li class="chip">AnkhLoadedProvider</li><li class="chip">AnkhResolvedProviderCommand</li></ul></div>
@@ -1896,9 +2080,11 @@ package once the provider-facing API is stable.</p>
           </tr>
     </tbody>
   </table>
-  </article><article class="item" id="symbol-ankhresolvedprovidercommand" data-search="AnkhResolvedProviderCommand type src/providerRegistry.ts  AnkhCommandListing AnkhLoadedProvider">
+  </article><article class="item" id="symbol-ankhresolvedprovidercommand" data-search="AnkhResolvedProviderCommand  type src/providerRegistry.ts  AnkhCommandListing AnkhLoadedProvider">
     <h4>AnkhResolvedProviderCommand</h4>
+    
     <p class="muted">type • <code>src/providerRegistry.ts:16:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AnkhCommandListing</li><li class="chip">AnkhLoadedProvider</li></ul></div>
@@ -1927,9 +2113,11 @@ package once the provider-facing API is stable.</p>
           </tr>
     </tbody>
   </table>
-  </article><article class="item" id="symbol-createproviderregistry" data-search="createProviderRegistry function src/providerRegistry.ts  AnkhLoadedProvider AnkhProviderRegistry (providers?: readonly AnkhLoadedProvider[]) =&gt; AnkhProviderRegistry">
+  </article><article class="item" id="symbol-createproviderregistry" data-search="createProviderRegistry  function src/providerRegistry.ts  AnkhLoadedProvider AnkhProviderRegistry (providers?: readonly AnkhLoadedProvider[]) =&gt; AnkhProviderRegistry">
     <h4>createProviderRegistry</h4>
+    
     <p class="muted">function • <code>src/providerRegistry.ts:31:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AnkhLoadedProvider</li><li class="chip">AnkhProviderRegistry</li></ul></div>
@@ -1954,9 +2142,11 @@ package once the provider-facing API is stable.</p>
             </section>
             <section>
               <h3>src/types/inputResolution.ts</h3>
-              <article class="item" id="symbol-ankhinputvaluecandidates" data-search="AnkhInputValueCandidates type src/types/inputResolution.ts ">
+              <article class="item" id="symbol-ankhinputvaluecandidates" data-search="AnkhInputValueCandidates  type src/types/inputResolution.ts ">
     <h4>AnkhInputValueCandidates</h4>
+    
     <p class="muted">type • <code>src/types/inputResolution.ts:3:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
@@ -1991,17 +2181,21 @@ package once the provider-facing API is stable.</p>
           </tr>
     </tbody>
   </table>
-  </article><article class="item" id="symbol-ankhinputvalueorigin" data-search="AnkhInputValueOrigin unknown src/types/inputResolution.ts ">
+  </article><article class="item" id="symbol-ankhinputvalueorigin" data-search="AnkhInputValueOrigin  unknown src/types/inputResolution.ts ">
     <h4>AnkhInputValueOrigin</h4>
+    
     <p class="muted">unknown • <code>src/types/inputResolution.ts:1:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
     
     
-  </article><article class="item" id="symbol-ankhresolvedinputvalue" data-search="AnkhResolvedInputValue type src/types/inputResolution.ts  AnkhInputValueOrigin">
+  </article><article class="item" id="symbol-ankhresolvedinputvalue" data-search="AnkhResolvedInputValue  type src/types/inputResolution.ts  AnkhInputValueOrigin">
     <h4>AnkhResolvedInputValue</h4>
+    
     <p class="muted">type • <code>src/types/inputResolution.ts:10:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AnkhInputValueOrigin</li></ul></div>
@@ -2037,18 +2231,17 @@ package once the provider-facing API is stable.</p>
     <h3>Architecture overview</h3>
     <p class="muted"><code>diagrams/architecture-overview.mmd</code></p>
     <div class="mermaid">graph TD
-  package__ankhorage_ankh[&quot;@ankhorage/ankh&quot;]
+  package__ankhorage_ankh[&quot;Ankh&quot;]
+  entrypoint_src_cli_index_ts[&quot;src/cli/index.ts&quot;]
+  package__ankhorage_ankh --&gt; entrypoint_src_cli_index_ts
   entrypoint_src_index_ts[&quot;src/index.ts&quot;]
   package__ankhorage_ankh --&gt; entrypoint_src_index_ts
   module_package_json[&quot;package.json&quot;]
   package__ankhorage_ankh -.-&gt; module_package_json
-  module_paradox_config_ts[&quot;paradox.config.ts&quot;]
-  package__ankhorage_ankh -.-&gt; module_paradox_config_ts
   module_src_bin_ts[&quot;src/bin.ts&quot;]
   package__ankhorage_ankh -.-&gt; module_src_bin_ts
   module_src_bin_ts --&gt; module_src_cli_index_ts
   module_src_cli_index_ts[&quot;src/cli/index.ts&quot;]
-  package__ankhorage_ankh -.-&gt; module_src_cli_index_ts
   module_src_cli_index_ts --&gt; module_src_commandContext_ts
   module_src_cli_index_ts --&gt; module_src_discovery_ts
   module_src_cli_index_ts --&gt; module_src_execution_ts
@@ -2319,18 +2512,17 @@ package once the provider-facing API is stable.</p>
     <details>
       <summary>View Mermaid source</summary>
       <pre>graph TD
-  package__ankhorage_ankh[&quot;@ankhorage/ankh&quot;]
+  package__ankhorage_ankh[&quot;Ankh&quot;]
+  entrypoint_src_cli_index_ts[&quot;src/cli/index.ts&quot;]
+  package__ankhorage_ankh --&gt; entrypoint_src_cli_index_ts
   entrypoint_src_index_ts[&quot;src/index.ts&quot;]
   package__ankhorage_ankh --&gt; entrypoint_src_index_ts
   module_package_json[&quot;package.json&quot;]
   package__ankhorage_ankh -.-&gt; module_package_json
-  module_paradox_config_ts[&quot;paradox.config.ts&quot;]
-  package__ankhorage_ankh -.-&gt; module_paradox_config_ts
   module_src_bin_ts[&quot;src/bin.ts&quot;]
   package__ankhorage_ankh -.-&gt; module_src_bin_ts
   module_src_bin_ts --&gt; module_src_cli_index_ts
   module_src_cli_index_ts[&quot;src/cli/index.ts&quot;]
-  package__ankhorage_ankh -.-&gt; module_src_cli_index_ts
   module_src_cli_index_ts --&gt; module_src_commandContext_ts
   module_src_cli_index_ts --&gt; module_src_discovery_ts
   module_src_cli_index_ts --&gt; module_src_execution_ts
@@ -2604,7 +2796,6 @@ package once the provider-facing API is stable.</p>
     <p class="muted"><code>diagrams/module-relationships.mmd</code></p>
     <div class="mermaid">graph LR
   module_package_json[&quot;package.json&quot;]
-  module_paradox_config_ts[&quot;paradox.config.ts&quot;]
   module_src_bin_ts[&quot;src/bin.ts&quot;]
   module_src_cli_index_ts[&quot;src/cli/index.ts&quot;]
   module_src_commandContext_ts[&quot;src/commandContext.ts&quot;]
@@ -2820,7 +3011,6 @@ package once the provider-facing API is stable.</p>
       <summary>View Mermaid source</summary>
       <pre>graph LR
   module_package_json[&quot;package.json&quot;]
-  module_paradox_config_ts[&quot;paradox.config.ts&quot;]
   module_src_bin_ts[&quot;src/bin.ts&quot;]
   module_src_cli_index_ts[&quot;src/cli/index.ts&quot;]
   module_src_commandContext_ts[&quot;src/commandContext.ts&quot;]
@@ -3038,7 +3228,6 @@ package once the provider-facing API is stable.</p>
     <p class="muted"><code>diagrams/export-graph.mmd</code></p>
     <div class="mermaid">graph LR
   module_package_json[&quot;package.json&quot;]
-  module_paradox_config_ts[&quot;paradox.config.ts&quot;]
   module_src_bin_ts[&quot;src/bin.ts&quot;]
   module_src_cli_index_ts[&quot;src/cli/index.ts&quot;]
   module_src_commandContext_ts[&quot;src/commandContext.ts&quot;]
@@ -3210,12 +3399,16 @@ package once the provider-facing API is stable.</p>
   export_discoverAnkhPackages[&quot;discoverAnkhPackages&quot;]
   module_src_discovery_ts --&gt; export_discoverAnkhPackages
   export_discoverAnkhPackages -.-&gt; export_AnkhMetadataDiscoveryResult
+  export_DiscoverAnkhPackagesFn[&quot;DiscoverAnkhPackagesFn&quot;]
+  module_src_cli_index_ts --&gt; export_DiscoverAnkhPackagesFn
   export_isHelpToken[&quot;isHelpToken&quot;]
   module_src_parser_ts --&gt; export_isHelpToken
   export_loadProviderManifests[&quot;loadProviderManifests&quot;]
   module_src_providerManifestLoader_ts --&gt; export_loadProviderManifests
   export_loadProviderManifests -.-&gt; export_AnkhDiscoveredPackage
   export_loadProviderManifests -.-&gt; export_LoadProviderManifestsResult
+  export_LoadProviderManifestsFn[&quot;LoadProviderManifestsFn&quot;]
+  module_src_cli_index_ts --&gt; export_LoadProviderManifestsFn
   export_LoadProviderManifestsResult[&quot;LoadProviderManifestsResult&quot;]
   module_src_providerManifestLoader_ts --&gt; export_LoadProviderManifestsResult
   export_LoadProviderManifestsResult -.-&gt; export_AnkhLoadedProvider
@@ -3237,12 +3430,19 @@ package once the provider-facing API is stable.</p>
   export_runCli[&quot;runCli&quot;]
   module_src_cli_index_ts --&gt; export_runCli
   export_runCli -.-&gt; export_AnkhCliRunResult
+  export_runCli -.-&gt; export_RunCliOptions
+  export_RunCliOptions[&quot;RunCliOptions&quot;]
+  module_src_cli_index_ts --&gt; export_RunCliOptions
+  export_RunCliOptions -.-&gt; export_AnkhCommandContext
+  export_RunCliOptions -.-&gt; export_AnkhPackageRegistry
+  export_RunCliOptions -.-&gt; export_AnkhProviderRegistry
+  export_RunCliOptions -.-&gt; export_DiscoverAnkhPackagesFn
+  export_RunCliOptions -.-&gt; export_LoadProviderManifestsFn
 </div>
     <details>
       <summary>View Mermaid source</summary>
       <pre>graph LR
   module_package_json[&quot;package.json&quot;]
-  module_paradox_config_ts[&quot;paradox.config.ts&quot;]
   module_src_bin_ts[&quot;src/bin.ts&quot;]
   module_src_cli_index_ts[&quot;src/cli/index.ts&quot;]
   module_src_commandContext_ts[&quot;src/commandContext.ts&quot;]
@@ -3414,12 +3614,16 @@ package once the provider-facing API is stable.</p>
   export_discoverAnkhPackages[&quot;discoverAnkhPackages&quot;]
   module_src_discovery_ts --&gt; export_discoverAnkhPackages
   export_discoverAnkhPackages -.-&gt; export_AnkhMetadataDiscoveryResult
+  export_DiscoverAnkhPackagesFn[&quot;DiscoverAnkhPackagesFn&quot;]
+  module_src_cli_index_ts --&gt; export_DiscoverAnkhPackagesFn
   export_isHelpToken[&quot;isHelpToken&quot;]
   module_src_parser_ts --&gt; export_isHelpToken
   export_loadProviderManifests[&quot;loadProviderManifests&quot;]
   module_src_providerManifestLoader_ts --&gt; export_loadProviderManifests
   export_loadProviderManifests -.-&gt; export_AnkhDiscoveredPackage
   export_loadProviderManifests -.-&gt; export_LoadProviderManifestsResult
+  export_LoadProviderManifestsFn[&quot;LoadProviderManifestsFn&quot;]
+  module_src_cli_index_ts --&gt; export_LoadProviderManifestsFn
   export_LoadProviderManifestsResult[&quot;LoadProviderManifestsResult&quot;]
   module_src_providerManifestLoader_ts --&gt; export_LoadProviderManifestsResult
   export_LoadProviderManifestsResult -.-&gt; export_AnkhLoadedProvider
@@ -3441,6 +3645,14 @@ package once the provider-facing API is stable.</p>
   export_runCli[&quot;runCli&quot;]
   module_src_cli_index_ts --&gt; export_runCli
   export_runCli -.-&gt; export_AnkhCliRunResult
+  export_runCli -.-&gt; export_RunCliOptions
+  export_RunCliOptions[&quot;RunCliOptions&quot;]
+  module_src_cli_index_ts --&gt; export_RunCliOptions
+  export_RunCliOptions -.-&gt; export_AnkhCommandContext
+  export_RunCliOptions -.-&gt; export_AnkhPackageRegistry
+  export_RunCliOptions -.-&gt; export_AnkhProviderRegistry
+  export_RunCliOptions -.-&gt; export_DiscoverAnkhPackagesFn
+  export_RunCliOptions -.-&gt; export_LoadProviderManifestsFn
 </pre>
     </details>
   </article><article class="item" data-search="createDefaultCommandContext sequence diagrams/sequences/create-default-command-context.mmd">
@@ -3523,6 +3735,11 @@ package once the provider-facing API is stable.</p>
     </details>
   </article>
     </section>
+          <section class="panel" data-search="donation sponsor support">
+            <h2>Donation</h2>
+            <p>If this project is useful to you, you can support its continued development.</p>
+            <p><a href="https://github.com/sponsors/ankhorage">Support @ankhorage</a></p>
+          </section>
         </section>
         <section id="view-src-cli-index-ts" class="view" data-view="src/cli/index.ts" hidden>
     <section class="panel">
@@ -3531,63 +3748,63 @@ package once the provider-facing API is stable.</p>
     <h3>runCli</h3>
     <p class="muted"><code>src/cli/index.ts:80:1</code></p>
     <p>Run the root Ankh CLI against the official remote provider catalog.</p>
-  </article><article class="item" data-search="renderCatalogRootHelp src/cli/index.ts Render cwd-independent root help from the official provider catalog.">
+</article><article class="item" data-search="renderCatalogRootHelp src/cli/index.ts Render cwd-independent root help from the official provider catalog.">
     <h3>renderCatalogRootHelp</h3>
     <p class="muted"><code>src/cli/index.ts:126:1</code></p>
     <p>Render cwd-independent root help from the official provider catalog.</p>
-  </article><article class="item" data-search="renderCatalogCategoryHelp src/cli/index.ts Render provider help after resolving exactly one official provider package.">
+</article><article class="item" data-search="renderCatalogCategoryHelp src/cli/index.ts Render provider help after resolving exactly one official provider package.">
     <h3>renderCatalogCategoryHelp</h3>
     <p class="muted"><code>src/cli/index.ts:200:1</code></p>
     <p>Render provider help after resolving exactly one official provider package.</p>
-  </article><article class="item" data-search="dispatchProviderPlan src/cli/index.ts Plan a provider command after resolving its official package on demand.">
+</article><article class="item" data-search="dispatchProviderPlan src/cli/index.ts Plan a provider command after resolving its official package on demand.">
     <h3>dispatchProviderPlan</h3>
     <p class="muted"><code>src/cli/index.ts:232:1</code></p>
     <p>Plan a provider command after resolving its official package on demand.</p>
-  </article><article class="item" data-search="dispatchProviderCommand src/cli/index.ts Dispatch a provider command after resolving its official package on demand.">
+</article><article class="item" data-search="dispatchProviderCommand src/cli/index.ts Dispatch a provider command after resolving its official package on demand.">
     <h3>dispatchProviderCommand</h3>
     <p class="muted"><code>src/cli/index.ts:309:1</code></p>
     <p>Dispatch a provider command after resolving its official package on demand.</p>
-  </article><article class="item" data-search="resolveCategoryCliState src/cli/index.ts Resolve one category from injected test state or the official remote catalog and package cache.">
+</article><article class="item" data-search="resolveCategoryCliState src/cli/index.ts Resolve one category from injected test state or the official remote catalog and package cache.">
     <h3>resolveCategoryCliState</h3>
     <p class="muted"><code>src/cli/index.ts:372:1</code></p>
     <p>Resolve one category from injected test state or the official remote catalog and package cache.</p>
-  </article><article class="item" data-search="resolveExplicitDiscoveredCliState src/cli/index.ts Resolve an explicitly injected package-discovery function without enabling cwd discovery by default.">
+</article><article class="item" data-search="resolveExplicitDiscoveredCliState src/cli/index.ts Resolve an explicitly injected package-discovery function without enabling cwd discovery by default.">
     <h3>resolveExplicitDiscoveredCliState</h3>
     <p class="muted"><code>src/cli/index.ts:446:1</code></p>
     <p>Resolve an explicitly injected package-discovery function without enabling cwd discovery by default.</p>
-  </article><article class="item" data-search="resolveInjectedCliState src/cli/index.ts Resolve explicitly injected package/provider registries used by deterministic callers and tests.">
+</article><article class="item" data-search="resolveInjectedCliState src/cli/index.ts Resolve explicitly injected package/provider registries used by deterministic callers and tests.">
     <h3>resolveInjectedCliState</h3>
     <p class="muted"><code>src/cli/index.ts:474:1</code></p>
     <p>Resolve explicitly injected package/provider registries used by deterministic callers and tests.</p>
-  </article><article class="item" data-search="writeProviderUnavailable src/cli/index.ts Render provider diagnostics when a resolved package does not yield a usable provider.">
+</article><article class="item" data-search="writeProviderUnavailable src/cli/index.ts Render provider diagnostics when a resolved package does not yield a usable provider.">
     <h3>writeProviderUnavailable</h3>
     <p class="muted"><code>src/cli/index.ts:484:1</code></p>
     <p>Render provider diagnostics when a resolved package does not yield a usable provider.</p>
-  </article><article class="item" data-search="parsePlanRequest src/cli/index.ts Parse plan flags while preserving the provider command path.">
+</article><article class="item" data-search="parsePlanRequest src/cli/index.ts Parse plan flags while preserving the provider command path.">
     <h3>parsePlanRequest</h3>
     <p class="muted"><code>src/cli/index.ts:505:1</code></p>
     <p>Parse plan flags while preserving the provider command path.</p>
-  </article><article class="item" data-search="renderPlanUsage src/cli/index.ts Render plan usage guidance.">
+</article><article class="item" data-search="renderPlanUsage src/cli/index.ts Render plan usage guidance.">
     <h3>renderPlanUsage</h3>
     <p class="muted"><code>src/cli/index.ts:520:1</code></p>
     <p>Render plan usage guidance.</p>
-  </article><article class="item" data-search="renderRunDeferred src/cli/index.ts Render the deferred run-command guidance.">
+</article><article class="item" data-search="renderRunDeferred src/cli/index.ts Render the deferred run-command guidance.">
     <h3>renderRunDeferred</h3>
     <p class="muted"><code>src/cli/index.ts:529:1</code></p>
     <p>Render the deferred run-command guidance.</p>
-  </article><article class="item" data-search="renderPlanningFailure src/cli/index.ts Render an unexpected planning handler failure.">
+</article><article class="item" data-search="renderPlanningFailure src/cli/index.ts Render an unexpected planning handler failure.">
     <h3>renderPlanningFailure</h3>
     <p class="muted"><code>src/cli/index.ts:539:1</code></p>
     <p>Render an unexpected planning handler failure.</p>
-  </article><article class="item" data-search="renderCommandName src/cli/index.ts Render a fully qualified command name.">
+</article><article class="item" data-search="renderCommandName src/cli/index.ts Render a fully qualified command name.">
     <h3>renderCommandName</h3>
     <p class="muted"><code>src/cli/index.ts:554:1</code></p>
     <p>Render a fully qualified command name.</p>
-  </article><article class="item" data-search="getErrorMessage src/cli/index.ts Convert an unknown failure to a stable CLI message.">
+</article><article class="item" data-search="getErrorMessage src/cli/index.ts Convert an unknown failure to a stable CLI message.">
     <h3>getErrorMessage</h3>
     <p class="muted"><code>src/cli/index.ts:559:1</code></p>
     <p>Convert an unknown failure to a stable CLI message.</p>
-  </article>
+</article>
     </section>
   </section><section id="view-src-commandcontext-ts" class="view" data-view="src/commandContext.ts" hidden>
     <section class="panel">
@@ -3596,7 +3813,7 @@ package once the provider-facing API is stable.</p>
     <h3>createDefaultCommandContext</h3>
     <p class="muted"><code>src/commandContext.ts:21:1</code></p>
     <p class="empty">No description available.</p>
-  </article>
+</article>
     </section>
   </section><section id="view-src-createcommandinteraction-ts" class="view" data-view="src/createCommandInteraction.ts" hidden>
     <section class="panel">
@@ -3605,7 +3822,7 @@ package once the provider-facing API is stable.</p>
     <h3>createCommandInteraction</h3>
     <p class="muted"><code>src/createCommandInteraction.ts:3:1</code></p>
     <p class="empty">No description available.</p>
-  </article>
+</article>
     </section>
   </section><section id="view-src-defaultcommandinteraction-ts" class="view" data-view="src/defaultCommandInteraction.ts" hidden>
     <section class="panel">
@@ -3614,11 +3831,11 @@ package once the provider-facing API is stable.</p>
     <h3>createDefaultCommandInteraction</h3>
     <p class="muted"><code>src/defaultCommandInteraction.ts:6:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="askProcess src/defaultCommandInteraction.ts ">
+</article><article class="item" data-search="askProcess src/defaultCommandInteraction.ts ">
     <h3>askProcess</h3>
     <p class="muted"><code>src/defaultCommandInteraction.ts:14:1</code></p>
     <p class="empty">No description available.</p>
-  </article>
+</article>
     </section>
   </section><section id="view-src-discovery-ts" class="view" data-view="src/discovery.ts" hidden>
     <section class="panel">
@@ -3627,20 +3844,20 @@ package once the provider-facing API is stable.</p>
     <h3>discoverAnkhPackages</h3>
     <p class="muted"><code>src/discovery.ts:50:1</code></p>
     <p>Discover Ankh package metadata from the current project and any additional package roots.</p>
-  </article><article class="item" data-search="collectDiscoveryCandidates src/discovery.ts Collect project-local candidates before installation-level candidates so local packages override&#10;installed packages with the same package name.">
+</article><article class="item" data-search="collectDiscoveryCandidates src/discovery.ts Collect project-local candidates before installation-level candidates so local packages override&#10;installed packages with the same package name.">
     <h3>collectDiscoveryCandidates</h3>
     <p class="muted"><code>src/discovery.ts:105:1</code></p>
     <p>Collect project-local candidates before installation-level candidates so local packages override
 installed packages with the same package name.</p>
-  </article><article class="item" data-search="addCandidate src/discovery.ts Add one normalized discovery candidate unless the same package.json path was already collected.">
+</article><article class="item" data-search="addCandidate src/discovery.ts Add one normalized discovery candidate unless the same package.json path was already collected.">
     <h3>addCandidate</h3>
     <p class="muted"><code>src/discovery.ts:163:1</code></p>
     <p>Add one normalized discovery candidate unless the same package.json path was already collected.</p>
-  </article><article class="item" data-search="collectDuplicateMetadataDiagnostics src/discovery.ts Report category and capability collisions across the final discovered package set.">
+</article><article class="item" data-search="collectDuplicateMetadataDiagnostics src/discovery.ts Report category and capability collisions across the final discovered package set.">
     <h3>collectDuplicateMetadataDiagnostics</h3>
     <p class="muted"><code>src/discovery.ts:183:1</code></p>
     <p>Report category and capability collisions across the final discovered package set.</p>
-  </article>
+</article>
     </section>
   </section><section id="view-src-execution-ts" class="view" data-view="src/execution.ts" hidden>
     <section class="panel">
@@ -3649,31 +3866,31 @@ installed packages with the same package name.</p>
     <h3>resolveExecutableCommand</h3>
     <p class="muted"><code>src/execution.ts:62:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="validateProviderHandlers src/execution.ts ">
+</article><article class="item" data-search="validateProviderHandlers src/execution.ts ">
     <h3>validateProviderHandlers</h3>
     <p class="muted"><code>src/execution.ts:135:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="createExecutionDiagnostic src/execution.ts ">
+</article><article class="item" data-search="createExecutionDiagnostic src/execution.ts ">
     <h3>createExecutionDiagnostic</h3>
     <p class="muted"><code>src/execution.ts:263:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="getCommandPath src/execution.ts ">
+</article><article class="item" data-search="getCommandPath src/execution.ts ">
     <h3>getCommandPath</h3>
     <p class="muted"><code>src/execution.ts:281:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="getCommandPathKey src/execution.ts ">
+</article><article class="item" data-search="getCommandPathKey src/execution.ts ">
     <h3>getCommandPathKey</h3>
     <p class="muted"><code>src/execution.ts:292:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="isRecord src/execution.ts ">
+</article><article class="item" data-search="isRecord src/execution.ts ">
     <h3>isRecord</h3>
     <p class="muted"><code>src/execution.ts:296:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="isCommandHandler src/execution.ts ">
+</article><article class="item" data-search="isCommandHandler src/execution.ts ">
     <h3>isCommandHandler</h3>
     <p class="muted"><code>src/execution.ts:300:1</code></p>
     <p class="empty">No description available.</p>
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-help-readpackagepresentation-ts" class="view" data-view="src/features/help/readPackagePresentation.ts" hidden>
     <section class="panel">
@@ -3682,27 +3899,27 @@ installed packages with the same package name.</p>
     <h3>readPackagePresentation</h3>
     <p class="muted"><code>src/features/help/readPackagePresentation.ts:7:1</code></p>
     <p>Read the human-facing package description and repository URL used by CLI help.</p>
-  </article><article class="item" data-search="getNonEmptyString src/features/help/readPackagePresentation.ts Return a trimmed non-empty string or `null`.">
+</article><article class="item" data-search="getNonEmptyString src/features/help/readPackagePresentation.ts Return a trimmed non-empty string or `null`.">
     <h3>getNonEmptyString</h3>
     <p class="muted"><code>src/features/help/readPackagePresentation.ts:41:1</code></p>
     <p>Return a trimmed non-empty string or `null`.</p>
-  </article><article class="item" data-search="getRepositoryUrl src/features/help/readPackagePresentation.ts Normalize npm package repository metadata to a browser-friendly repository URL.">
+</article><article class="item" data-search="getRepositoryUrl src/features/help/readPackagePresentation.ts Normalize npm package repository metadata to a browser-friendly repository URL.">
     <h3>getRepositoryUrl</h3>
     <p class="muted"><code>src/features/help/readPackagePresentation.ts:53:1</code></p>
     <p>Normalize npm package repository metadata to a browser-friendly repository URL.</p>
-  </article><article class="item" data-search="getAnkhorageRepositoryUrlFromPath src/features/help/readPackagePresentation.ts Derive the conventional Ankhorage repository URL from an installed scoped package path.">
+</article><article class="item" data-search="getAnkhorageRepositoryUrlFromPath src/features/help/readPackagePresentation.ts Derive the conventional Ankhorage repository URL from an installed scoped package path.">
     <h3>getAnkhorageRepositoryUrlFromPath</h3>
     <p class="muted"><code>src/features/help/readPackagePresentation.ts:67:1</code></p>
     <p>Derive the conventional Ankhorage repository URL from an installed scoped package path.</p>
-  </article><article class="item" data-search="normalizeRepositoryUrl src/features/help/readPackagePresentation.ts Remove npm Git transport decoration from a repository URL.">
+</article><article class="item" data-search="normalizeRepositoryUrl src/features/help/readPackagePresentation.ts Remove npm Git transport decoration from a repository URL.">
     <h3>normalizeRepositoryUrl</h3>
     <p class="muted"><code>src/features/help/readPackagePresentation.ts:82:1</code></p>
     <p>Remove npm Git transport decoration from a repository URL.</p>
-  </article><article class="item" data-search="isRecord src/features/help/readPackagePresentation.ts Narrow an unknown JSON value to a record.">
+</article><article class="item" data-search="isRecord src/features/help/readPackagePresentation.ts Narrow an unknown JSON value to a record.">
     <h3>isRecord</h3>
     <p class="muted"><code>src/features/help/readPackagePresentation.ts:95:1</code></p>
     <p>Narrow an unknown JSON value to a record.</p>
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-input-resolution-application-resolveankhinputvalue-ts" class="view" data-view="src/features/input-resolution/application/resolveAnkhInputValue.ts" hidden>
     <section class="panel">
@@ -3714,11 +3931,11 @@ installed packages with the same package name.</p>
 
 The precedence is explicit override, CLI, environment, then provider default.
 Undefined, null, empty, and whitespace-only strings are treated as absent.</p>
-  </article><article class="item" data-search="normalizeCandidate src/features/input-resolution/application/resolveAnkhInputValue.ts Normalize one precedence candidate without letting blank values mask lower-priority sources.">
+</article><article class="item" data-search="normalizeCandidate src/features/input-resolution/application/resolveAnkhInputValue.ts Normalize one precedence candidate without letting blank values mask lower-priority sources.">
     <h3>normalizeCandidate</h3>
     <p class="muted"><code>src/features/input-resolution/application/resolveAnkhInputValue.ts:32:1</code></p>
     <p>Normalize one precedence candidate without letting blank values mask lower-priority sources.</p>
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-providers-adapters-outbound-createbunproviderpackagestore-ts" class="view" data-view="src/features/providers/adapters/outbound/createBunProviderPackageStore.ts" hidden>
     <section class="panel">
@@ -3727,35 +3944,35 @@ Undefined, null, empty, and whitespace-only strings are treated as absent.</p>
     <h3>createBunProviderPackageStore</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createBunProviderPackageStore.ts:27:1</code></p>
     <p>Create the provider package cache backed by Bun package installation.</p>
-  </article><article class="item" data-search="resolveVersionCacheRoot src/features/providers/adapters/outbound/createBunProviderPackageStore.ts Resolve the isolated cache project for one provider package and exact version.">
+</article><article class="item" data-search="resolveVersionCacheRoot src/features/providers/adapters/outbound/createBunProviderPackageStore.ts Resolve the isolated cache project for one provider package and exact version.">
     <h3>resolveVersionCacheRoot</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createBunProviderPackageStore.ts:70:1</code></p>
     <p>Resolve the isolated cache project for one provider package and exact version.</p>
-  </article><article class="item" data-search="readCachedProviderAsync src/features/providers/adapters/outbound/createBunProviderPackageStore.ts Read and validate an exact provider version already present in the Ankh package cache.">
+</article><article class="item" data-search="readCachedProviderAsync src/features/providers/adapters/outbound/createBunProviderPackageStore.ts Read and validate an exact provider version already present in the Ankh package cache.">
     <h3>readCachedProviderAsync</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createBunProviderPackageStore.ts:75:1</code></p>
     <p>Read and validate an exact provider version already present in the Ankh package cache.</p>
-  </article><article class="item" data-search="ensureCacheProjectAsync src/features/providers/adapters/outbound/createBunProviderPackageStore.ts Ensure the private provider-cache directory is a valid Bun package project.">
+</article><article class="item" data-search="ensureCacheProjectAsync src/features/providers/adapters/outbound/createBunProviderPackageStore.ts Ensure the private provider-cache directory is a valid Bun package project.">
     <h3>ensureCacheProjectAsync</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createBunProviderPackageStore.ts:115:1</code></p>
     <p>Ensure the private provider-cache directory is a valid Bun package project.</p>
-  </article><article class="item" data-search="runProcess src/features/providers/adapters/outbound/createBunProviderPackageStore.ts Run Bun and capture installation errors without forwarding package-manager noise to the CLI.">
+</article><article class="item" data-search="runProcess src/features/providers/adapters/outbound/createBunProviderPackageStore.ts Run Bun and capture installation errors without forwarding package-manager noise to the CLI.">
     <h3>runProcess</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createBunProviderPackageStore.ts:132:1</code></p>
     <p>Run Bun and capture installation errors without forwarding package-manager noise to the CLI.</p>
-  </article><article class="item" data-search="metadataMatchesCatalog src/features/providers/adapters/outbound/createBunProviderPackageStore.ts Verify cached package metadata still matches the remotely declared catalog contract.">
+</article><article class="item" data-search="metadataMatchesCatalog src/features/providers/adapters/outbound/createBunProviderPackageStore.ts Verify cached package metadata still matches the remotely declared catalog contract.">
     <h3>metadataMatchesCatalog</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createBunProviderPackageStore.ts:148:1</code></p>
     <p>Verify cached package metadata still matches the remotely declared catalog contract.</p>
-  </article><article class="item" data-search="isNodeError src/features/providers/adapters/outbound/createBunProviderPackageStore.ts Narrow an unknown value to a Node filesystem error.">
+</article><article class="item" data-search="isNodeError src/features/providers/adapters/outbound/createBunProviderPackageStore.ts Narrow an unknown value to a Node filesystem error.">
     <h3>isNodeError</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createBunProviderPackageStore.ts:164:1</code></p>
     <p>Narrow an unknown value to a Node filesystem error.</p>
-  </article><article class="item" data-search="isRecord src/features/providers/adapters/outbound/createBunProviderPackageStore.ts Narrow an unknown JSON value to a non-array object.">
+</article><article class="item" data-search="isRecord src/features/providers/adapters/outbound/createBunProviderPackageStore.ts Narrow an unknown JSON value to a non-array object.">
     <h3>isRecord</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createBunProviderPackageStore.ts:169:1</code></p>
     <p>Narrow an unknown JSON value to a non-array object.</p>
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-providers-adapters-outbound-createfileconsumerprovidermanifestsource-ts" class="view" data-view="src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts" hidden>
     <section class="panel">
@@ -3764,15 +3981,15 @@ Undefined, null, empty, and whitespace-only strings are treated as absent.</p>
     <h3>createFileConsumerProviderManifestSource</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts:8:1</code></p>
     <p>Create the filesystem adapter that reads the invoking consumer package manifest.</p>
-  </article><article class="item" data-search="isValidNpmPackageName src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts Validate package-name segments before using them in a filesystem path.">
+</article><article class="item" data-search="isValidNpmPackageName src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts Validate package-name segments before using them in a filesystem path.">
     <h3>isValidNpmPackageName</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts:57:1</code></p>
     <p>Validate package-name segments before using them in a filesystem path.</p>
-  </article><article class="item" data-search="isRecord src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts Narrow an unknown JSON value to a non-array object.">
+</article><article class="item" data-search="isRecord src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts Narrow an unknown JSON value to a non-array object.">
     <h3>isRecord</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts:68:1</code></p>
     <p>Narrow an unknown JSON value to a non-array object.</p>
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-providers-adapters-outbound-createfileprovidercatalogstore-ts" class="view" data-view="src/features/providers/adapters/outbound/createFileProviderCatalogStore.ts" hidden>
     <section class="panel">
@@ -3781,27 +3998,27 @@ Undefined, null, empty, and whitespace-only strings are treated as absent.</p>
     <h3>createFileProviderCatalogStore</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createFileProviderCatalogStore.ts:15:1</code></p>
     <p>Create a JSON-file cache for the remotely discovered provider catalog.</p>
-  </article><article class="item" data-search="parseSnapshot src/features/providers/adapters/outbound/createFileProviderCatalogStore.ts Validate a cached provider catalog snapshot before it can drive the CLI.">
+</article><article class="item" data-search="parseSnapshot src/features/providers/adapters/outbound/createFileProviderCatalogStore.ts Validate a cached provider catalog snapshot before it can drive the CLI.">
     <h3>parseSnapshot</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createFileProviderCatalogStore.ts:37:1</code></p>
     <p>Validate a cached provider catalog snapshot before it can drive the CLI.</p>
-  </article><article class="item" data-search="parseEntry src/features/providers/adapters/outbound/createFileProviderCatalogStore.ts Validate one cached catalog entry without trusting arbitrary JSON.">
+</article><article class="item" data-search="parseEntry src/features/providers/adapters/outbound/createFileProviderCatalogStore.ts Validate one cached catalog entry without trusting arbitrary JSON.">
     <h3>parseEntry</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createFileProviderCatalogStore.ts:51:1</code></p>
     <p>Validate one cached catalog entry without trusting arbitrary JSON.</p>
-  </article><article class="item" data-search="isProviderReference src/features/providers/adapters/outbound/createFileProviderCatalogStore.ts Validate package-relative provider references in cached metadata.">
+</article><article class="item" data-search="isProviderReference src/features/providers/adapters/outbound/createFileProviderCatalogStore.ts Validate package-relative provider references in cached metadata.">
     <h3>isProviderReference</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createFileProviderCatalogStore.ts:87:1</code></p>
     <p>Validate package-relative provider references in cached metadata.</p>
-  </article><article class="item" data-search="isNodeError src/features/providers/adapters/outbound/createFileProviderCatalogStore.ts Narrow an unknown value to a Node filesystem error.">
+</article><article class="item" data-search="isNodeError src/features/providers/adapters/outbound/createFileProviderCatalogStore.ts Narrow an unknown value to a Node filesystem error.">
     <h3>isNodeError</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createFileProviderCatalogStore.ts:92:1</code></p>
     <p>Narrow an unknown value to a Node filesystem error.</p>
-  </article><article class="item" data-search="isRecord src/features/providers/adapters/outbound/createFileProviderCatalogStore.ts Narrow an unknown JSON value to a non-array object.">
+</article><article class="item" data-search="isRecord src/features/providers/adapters/outbound/createFileProviderCatalogStore.ts Narrow an unknown JSON value to a non-array object.">
     <h3>isRecord</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createFileProviderCatalogStore.ts:97:1</code></p>
     <p>Narrow an unknown JSON value to a non-array object.</p>
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-providers-adapters-outbound-creategithubprovidercatalogsource-ts" class="view" data-view="src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts" hidden>
     <section class="panel">
@@ -3810,91 +4027,91 @@ Undefined, null, empty, and whitespace-only strings are treated as absent.</p>
     <h3>createGitHubProviderCatalogSource</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts:28:1</code></p>
     <p>Create the GitHub-backed source for the official Ankhorage provider catalog.</p>
-  </article><article class="item" data-search="readRepositoriesAsync src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Read all public repositories in the provider organization.">
+</article><article class="item" data-search="readRepositoriesAsync src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Read all public repositories in the provider organization.">
     <h3>readRepositoriesAsync</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts:92:1</code></p>
     <p>Read all public repositories in the provider organization.</p>
-  </article><article class="item" data-search="parseRepository src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Parse the GitHub fields required for provider metadata discovery.">
+</article><article class="item" data-search="parseRepository src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Parse the GitHub fields required for provider metadata discovery.">
     <h3>parseRepository</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts:138:1</code></p>
     <p>Parse the GitHub fields required for provider metadata discovery.</p>
-  </article><article class="item" data-search="readProviderEntryAsync src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Resolve one repository candidate to the latest published npm provider metadata.">
+</article><article class="item" data-search="readProviderEntryAsync src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Resolve one repository candidate to the latest published npm provider metadata.">
     <h3>readProviderEntryAsync</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts:160:1</code></p>
     <p>Resolve one repository candidate to the latest published npm provider metadata.</p>
-  </article><article class="item" data-search="readPublishedProviderEntryAsync src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Read the latest published npm manifest so catalog state is always installable.">
+</article><article class="item" data-search="readPublishedProviderEntryAsync src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Read the latest published npm manifest so catalog state is always installable.">
     <h3>readPublishedProviderEntryAsync</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts:188:1</code></p>
     <p>Read the latest published npm manifest so catalog state is always installable.</p>
-  </article><article class="item" data-search="readRemoteJsonAsync src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Fetch and parse one remote JSON source with timeout, bounded retries, and sanitized diagnostics.">
+</article><article class="item" data-search="readRemoteJsonAsync src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Fetch and parse one remote JSON source with timeout, bounded retries, and sanitized diagnostics.">
     <h3>readRemoteJsonAsync</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts:222:1</code></p>
     <p>Fetch and parse one remote JSON source with timeout, bounded retries, and sanitized diagnostics.</p>
-  </article><article class="item" data-search="fetchWithTimeoutAsync src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Invoke fetch and consume its response under one abortable deadline.">
+</article><article class="item" data-search="fetchWithTimeoutAsync src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Invoke fetch and consume its response under one abortable deadline.">
     <h3>fetchWithTimeoutAsync</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts:290:1</code></p>
     <p>Invoke fetch and consume its response under one abortable deadline.</p>
-  </article><article class="item" data-search="toError src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Convert an unknown fetch rejection into the Error boundary used by request diagnostics.">
+</article><article class="item" data-search="toError src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Convert an unknown fetch rejection into the Error boundary used by request diagnostics.">
     <h3>toError</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts:329:1</code></p>
     <p>Convert an unknown fetch rejection into the Error boundary used by request diagnostics.</p>
-  </article><article class="item" data-search="mapInBatchesAsync src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Process asynchronous operations in fixed-size batches without unbounded remote work.">
+</article><article class="item" data-search="mapInBatchesAsync src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Process asynchronous operations in fixed-size batches without unbounded remote work.">
     <h3>mapInBatchesAsync</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts:334:1</code></p>
     <p>Process asynchronous operations in fixed-size batches without unbounded remote work.</p>
-  </article><article class="item" data-search="sleepAsync src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Delay a retry without retaining timers after the retry has begun.">
+</article><article class="item" data-search="sleepAsync src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Delay a retry without retaining timers after the retry has begun.">
     <h3>sleepAsync</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts:348:1</code></p>
     <p>Delay a retry without retaining timers after the retry has begun.</p>
-  </article><article class="item" data-search="discardResponseBodyAsync src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Discard a retryable response body before the following request opens another connection.">
+</article><article class="item" data-search="discardResponseBodyAsync src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Discard a retryable response body before the following request opens another connection.">
     <h3>discardResponseBodyAsync</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts:353:1</code></p>
     <p>Discard a retryable response body before the following request opens another connection.</p>
-  </article><article class="item" data-search="retryDelayMs src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Calculate a jittered retry delay while honoring explicit server retry guidance.">
+</article><article class="item" data-search="retryDelayMs src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Calculate a jittered retry delay while honoring explicit server retry guidance.">
     <h3>retryDelayMs</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts:362:1</code></p>
     <p>Calculate a jittered retry delay while honoring explicit server retry guidance.</p>
-  </article><article class="item" data-search="readServerRetryDelayMs src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Read Retry-After or GitHub rate-limit reset delays from a response.">
+</article><article class="item" data-search="readServerRetryDelayMs src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Read Retry-After or GitHub rate-limit reset delays from a response.">
     <h3>readServerRetryDelayMs</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts:379:1</code></p>
     <p>Read Retry-After or GitHub rate-limit reset delays from a response.</p>
-  </article><article class="item" data-search="isRetryableResponse src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Identify HTTP responses that can recover without changing provider metadata.">
+</article><article class="item" data-search="isRetryableResponse src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Identify HTTP responses that can recover without changing provider metadata.">
     <h3>isRetryableResponse</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts:394:1</code></p>
     <p>Identify HTTP responses that can recover without changing provider metadata.</p>
-  </article><article class="item" data-search="isTransientRequestError src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Identify connection and timeout errors that can be retried safely.">
+</article><article class="item" data-search="isTransientRequestError src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Identify connection and timeout errors that can be retried safely.">
     <h3>isTransientRequestError</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts:406:1</code></p>
     <p>Identify connection and timeout errors that can be retried safely.</p>
-  </article><article class="item" data-search="isTransientError src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Identify transient transport codes and the two observed Bun connection messages.">
+</article><article class="item" data-search="isTransientError src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Identify transient transport codes and the two observed Bun connection messages.">
     <h3>isTransientError</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts:414:1</code></p>
     <p>Identify transient transport codes and the two observed Bun connection messages.</p>
-  </article><article class="item" data-search="requestErrorCategory src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Categorize a request failure without including raw error details in user-facing diagnostics.">
+</article><article class="item" data-search="requestErrorCategory src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Categorize a request failure without including raw error details in user-facing diagnostics.">
     <h3>requestErrorCategory</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts:424:1</code></p>
     <p>Categorize a request failure without including raw error details in user-facing diagnostics.</p>
-  </article><article class="item" data-search="requestFailureError src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Create a concise diagnostic that identifies the failed catalog source and retry state.">
+</article><article class="item" data-search="requestFailureError src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Create a concise diagnostic that identifies the failed catalog source and retry state.">
     <h3>requestFailureError</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts:429:1</code></p>
     <p>Create a concise diagnostic that identifies the failed catalog source and retry state.</p>
-  </article><article class="item" data-search="isCatalogRequestError src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Identify failures already sanitized for provider-catalog diagnostics.">
+</article><article class="item" data-search="isCatalogRequestError src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Identify failures already sanitized for provider-catalog diagnostics.">
     <h3>isCatalogRequestError</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts:444:1</code></p>
     <p>Identify failures already sanitized for provider-catalog diagnostics.</p>
-  </article><article class="item" data-search="validateCatalogUniqueness src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Reject ambiguous categories or conflicting canonical capabilities in the remote catalog.">
+</article><article class="item" data-search="validateCatalogUniqueness src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Reject ambiguous categories or conflicting canonical capabilities in the remote catalog.">
     <h3>validateCatalogUniqueness</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts:468:1</code></p>
     <p>Reject ambiguous categories or conflicting canonical capabilities in the remote catalog.</p>
-  </article><article class="item" data-search="readNonEmptyString src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Read a trimmed non-empty string.">
+</article><article class="item" data-search="readNonEmptyString src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Read a trimmed non-empty string.">
     <h3>readNonEmptyString</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts:500:1</code></p>
     <p>Read a trimmed non-empty string.</p>
-  </article><article class="item" data-search="isRecord src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Narrow an unknown JSON value to a non-array object.">
+</article><article class="item" data-search="isRecord src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts Narrow an unknown JSON value to a non-array object.">
     <h3>isRecord</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createGitHubProviderCatalogSource.ts:507:1</code></p>
     <p>Narrow an unknown JSON value to a non-array object.</p>
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-providers-adapters-outbound-createnpmproviderreleasesource-ts" class="view" data-view="src/features/providers/adapters/outbound/createNpmProviderReleaseSource.ts" hidden>
     <section class="panel">
@@ -3903,7 +4120,7 @@ Undefined, null, empty, and whitespace-only strings are treated as absent.</p>
     <h3>createNpmProviderReleaseSource</h3>
     <p class="muted"><code>src/features/providers/adapters/outbound/createNpmProviderReleaseSource.ts:7:1</code></p>
     <p>Create the npm adapter that resolves one explicitly selected published provider release.</p>
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-providers-application-use-cases-resolveconsumerproviderentryasync-ts" class="view" data-view="src/features/providers/application/use-cases/resolveConsumerProviderEntryAsync.ts" hidden>
     <section class="panel">
@@ -3912,23 +4129,23 @@ Undefined, null, empty, and whitespace-only strings are treated as absent.</p>
     <h3>resolveConsumerProviderEntryAsync</h3>
     <p class="muted"><code>src/features/providers/application/use-cases/resolveConsumerProviderEntryAsync.ts:13:1</code></p>
     <p>Resolve a catalog provider to the exact version explicitly selected by its consumer.</p>
-  </article><article class="item" data-search="resolveInstalledCaretVersionAsync src/features/providers/application/use-cases/resolveConsumerProviderEntryAsync.ts Resolve a compatible caret to the consumer&#39;s installed immutable provider identity.">
+</article><article class="item" data-search="resolveInstalledCaretVersionAsync src/features/providers/application/use-cases/resolveConsumerProviderEntryAsync.ts Resolve a compatible caret to the consumer&#39;s installed immutable provider identity.">
     <h3>resolveInstalledCaretVersionAsync</h3>
     <p class="muted"><code>src/features/providers/application/use-cases/resolveConsumerProviderEntryAsync.ts:41:1</code></p>
     <p>Resolve a compatible caret to the consumer&#39;s installed immutable provider identity.</p>
-  </article><article class="item" data-search="readSelectedVersion src/features/providers/application/use-cases/resolveConsumerProviderEntryAsync.ts Read one unambiguous provider version from supported consumer dependency declarations.">
+</article><article class="item" data-search="readSelectedVersion src/features/providers/application/use-cases/resolveConsumerProviderEntryAsync.ts Read one unambiguous provider version from supported consumer dependency declarations.">
     <h3>readSelectedVersion</h3>
     <p class="muted"><code>src/features/providers/application/use-cases/resolveConsumerProviderEntryAsync.ts:68:1</code></p>
     <p>Read one unambiguous provider version from supported consumer dependency declarations.</p>
-  </article><article class="item" data-search="isExactVersion src/features/providers/application/use-cases/resolveConsumerProviderEntryAsync.ts Recognize a registry version without permitting tags, ranges, paths, or workspace protocols.">
+</article><article class="item" data-search="isExactVersion src/features/providers/application/use-cases/resolveConsumerProviderEntryAsync.ts Recognize a registry version without permitting tags, ranges, paths, or workspace protocols.">
     <h3>isExactVersion</h3>
     <p class="muted"><code>src/features/providers/application/use-cases/resolveConsumerProviderEntryAsync.ts:90:1</code></p>
     <p>Recognize a registry version without permitting tags, ranges, paths, or workspace protocols.</p>
-  </article><article class="item" data-search="isRecord src/features/providers/application/use-cases/resolveConsumerProviderEntryAsync.ts Narrow an unknown JSON value to a non-array object.">
+</article><article class="item" data-search="isRecord src/features/providers/application/use-cases/resolveConsumerProviderEntryAsync.ts Narrow an unknown JSON value to a non-array object.">
     <h3>isRecord</h3>
     <p class="muted"><code>src/features/providers/application/use-cases/resolveConsumerProviderEntryAsync.ts:97:1</code></p>
     <p>Narrow an unknown JSON value to a non-array object.</p>
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-providers-application-use-cases-resolveprovidercatalogasync-ts" class="view" data-view="src/features/providers/application/use-cases/resolveProviderCatalogAsync.ts" hidden>
     <section class="panel">
@@ -3937,7 +4154,7 @@ Undefined, null, empty, and whitespace-only strings are treated as absent.</p>
     <h3>resolveProviderCatalogAsync</h3>
     <p class="muted"><code>src/features/providers/application/use-cases/resolveProviderCatalogAsync.ts:8:1</code></p>
     <p>Resolve the official provider catalog from cache or GitHub with stale-cache fallback.</p>
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-providers-composition-createproviderruntime-ts" class="view" data-view="src/features/providers/composition/createProviderRuntime.ts" hidden>
     <section class="panel">
@@ -3946,7 +4163,7 @@ Undefined, null, empty, and whitespace-only strings are treated as absent.</p>
     <h3>createProviderRuntime</h3>
     <p class="muted"><code>src/features/providers/composition/createProviderRuntime.ts:14:1</code></p>
     <p>Compose the production provider runtime around GitHub discovery and the private Ankh cache.</p>
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-providers-domain-parsepublishedproviderentry-ts" class="view" data-view="src/features/providers/domain/parsePublishedProviderEntry.ts" hidden>
     <section class="panel">
@@ -3955,27 +4172,27 @@ Undefined, null, empty, and whitespace-only strings are treated as absent.</p>
     <h3>parsePublishedProviderEntry</h3>
     <p class="muted"><code>src/features/providers/domain/parsePublishedProviderEntry.ts:7:1</code></p>
     <p>Parse one published npm package into validated Ankh provider catalog metadata.</p>
-  </article><article class="item" data-search="parseAnkhMetadata src/features/providers/domain/parsePublishedProviderEntry.ts Parse canonical provider metadata from an npm package manifest.">
+</article><article class="item" data-search="parseAnkhMetadata src/features/providers/domain/parsePublishedProviderEntry.ts Parse canonical provider metadata from an npm package manifest.">
     <h3>parseAnkhMetadata</h3>
     <p class="muted"><code>src/features/providers/domain/parsePublishedProviderEntry.ts:29:1</code></p>
     <p>Parse canonical provider metadata from an npm package manifest.</p>
-  </article><article class="item" data-search="resolveProviderReference src/features/providers/domain/parsePublishedProviderEntry.ts Resolve an explicit provider reference or the package CLI export.">
+</article><article class="item" data-search="resolveProviderReference src/features/providers/domain/parsePublishedProviderEntry.ts Resolve an explicit provider reference or the package CLI export.">
     <h3>resolveProviderReference</h3>
     <p class="muted"><code>src/features/providers/domain/parsePublishedProviderEntry.ts:48:1</code></p>
     <p>Resolve an explicit provider reference or the package CLI export.</p>
-  </article><article class="item" data-search="resolvePackageCliExport src/features/providers/domain/parsePublishedProviderEntry.ts Resolve the canonical CLI export as a package-relative provider reference.">
+</article><article class="item" data-search="resolvePackageCliExport src/features/providers/domain/parsePublishedProviderEntry.ts Resolve the canonical CLI export as a package-relative provider reference.">
     <h3>resolvePackageCliExport</h3>
     <p class="muted"><code>src/features/providers/domain/parsePublishedProviderEntry.ts:60:1</code></p>
     <p>Resolve the canonical CLI export as a package-relative provider reference.</p>
-  </article><article class="item" data-search="readNonEmptyString src/features/providers/domain/parsePublishedProviderEntry.ts Read a trimmed non-empty string.">
+</article><article class="item" data-search="readNonEmptyString src/features/providers/domain/parsePublishedProviderEntry.ts Read a trimmed non-empty string.">
     <h3>readNonEmptyString</h3>
     <p class="muted"><code>src/features/providers/domain/parsePublishedProviderEntry.ts:76:1</code></p>
     <p>Read a trimmed non-empty string.</p>
-  </article><article class="item" data-search="isRecord src/features/providers/domain/parsePublishedProviderEntry.ts Narrow an unknown JSON value to a non-array object.">
+</article><article class="item" data-search="isRecord src/features/providers/domain/parsePublishedProviderEntry.ts Narrow an unknown JSON value to a non-array object.">
     <h3>isRecord</h3>
     <p class="muted"><code>src/features/providers/domain/parsePublishedProviderEntry.ts:81:1</code></p>
     <p>Narrow an unknown JSON value to a non-array object.</p>
-  </article>
+</article>
     </section>
   </section><section id="view-src-help-ts" class="view" data-view="src/help.ts" hidden>
     <section class="panel">
@@ -3984,78 +4201,78 @@ Undefined, null, empty, and whitespace-only strings are treated as absent.</p>
     <h3>renderRootHelp</h3>
     <p class="muted"><code>src/help.ts:19:1</code></p>
     <p>Render root CLI help from the official provider catalog.</p>
-  </article><article class="item" data-search="renderCategoryHelp src/help.ts Render package-level help with its package description and complete command list.">
+</article><article class="item" data-search="renderCategoryHelp src/help.ts Render package-level help with its package description and complete command list.">
     <h3>renderCategoryHelp</h3>
     <p class="muted"><code>src/help.ts:41:1</code></p>
     <p>Render package-level help with its package description and complete command list.</p>
-  </article><article class="item" data-search="renderProviderHelp src/help.ts Render provider help from one manifest for both the Ankh router and standalone provider CLIs.&#10;&#10;Keep this shared help runtime in `@ankhorage/ankh` for now; TODO: extract it into a dedicated CLI&#10;package once the provider-facing API is stable.">
+</article><article class="item" data-search="renderProviderHelp src/help.ts Render provider help from one manifest for both the Ankh router and standalone provider CLIs.&#10;&#10;Keep this shared help runtime in `@ankhorage/ankh` for now; TODO: extract it into a dedicated CLI&#10;package once the provider-facing API is stable.">
     <h3>renderProviderHelp</h3>
     <p class="muted"><code>src/help.ts:62:1</code></p>
     <p>Render provider help from one manifest for both the Ankh router and standalone provider CLIs.
 
 Keep this shared help runtime in `@ankhorage/ankh` for now; TODO: extract it into a dedicated CLI
 package once the provider-facing API is stable.</p>
-  </article><article class="item" data-search="renderProviderManifestDiagnostics src/help.ts Render provider manifest diagnostics.">
+</article><article class="item" data-search="renderProviderManifestDiagnostics src/help.ts Render provider manifest diagnostics.">
     <h3>renderProviderManifestDiagnostics</h3>
     <p class="muted"><code>src/help.ts:96:1</code></p>
     <p>Render provider manifest diagnostics.</p>
-  </article><article class="item" data-search="renderExecutionDiagnostics src/help.ts Render command execution diagnostics.">
+</article><article class="item" data-search="renderExecutionDiagnostics src/help.ts Render command execution diagnostics.">
     <h3>renderExecutionDiagnostics</h3>
     <p class="muted"><code>src/help.ts:103:1</code></p>
     <p>Render command execution diagnostics.</p>
-  </article><article class="item" data-search="renderCategoryProviderUnavailable src/help.ts Render an unavailable provider message.">
+</article><article class="item" data-search="renderCategoryProviderUnavailable src/help.ts Render an unavailable provider message.">
     <h3>renderCategoryProviderUnavailable</h3>
     <p class="muted"><code>src/help.ts:110:1</code></p>
     <p>Render an unavailable provider message.</p>
-  </article><article class="item" data-search="renderProviderCatalogFailure src/help.ts Render an unexpected remote provider catalog failure.">
+</article><article class="item" data-search="renderProviderCatalogFailure src/help.ts Render an unexpected remote provider catalog failure.">
     <h3>renderProviderCatalogFailure</h3>
     <p class="muted"><code>src/help.ts:118:1</code></p>
     <p>Render an unexpected remote provider catalog failure.</p>
-  </article><article class="item" data-search="renderProviderPackageResolutionFailure src/help.ts Render an unexpected provider package cache/install failure.">
+</article><article class="item" data-search="renderProviderPackageResolutionFailure src/help.ts Render an unexpected provider package cache/install failure.">
     <h3>renderProviderPackageResolutionFailure</h3>
     <p class="muted"><code>src/help.ts:123:1</code></p>
     <p>Render an unexpected provider package cache/install failure.</p>
-  </article><article class="item" data-search="renderDiscoveryFailure src/help.ts Render an unexpected package discovery failure for explicitly injected discovery callers.">
+</article><article class="item" data-search="renderDiscoveryFailure src/help.ts Render an unexpected package discovery failure for explicitly injected discovery callers.">
     <h3>renderDiscoveryFailure</h3>
     <p class="muted"><code>src/help.ts:135:1</code></p>
     <p>Render an unexpected package discovery failure for explicitly injected discovery callers.</p>
-  </article><article class="item" data-search="renderProviderLoadFailure src/help.ts Render an unexpected provider loading failure.">
+</article><article class="item" data-search="renderProviderLoadFailure src/help.ts Render an unexpected provider loading failure.">
     <h3>renderProviderLoadFailure</h3>
     <p class="muted"><code>src/help.ts:143:1</code></p>
     <p>Render an unexpected provider loading failure.</p>
-  </article><article class="item" data-search="renderUnknownCategory src/help.ts Render an unknown category message.">
+</article><article class="item" data-search="renderUnknownCategory src/help.ts Render an unknown category message.">
     <h3>renderUnknownCategory</h3>
     <p class="muted"><code>src/help.ts:150:1</code></p>
     <p>Render an unknown category message.</p>
-  </article><article class="item" data-search="renderUnknownCommand src/help.ts Render an unknown root command message.">
+</article><article class="item" data-search="renderUnknownCommand src/help.ts Render an unknown root command message.">
     <h3>renderUnknownCommand</h3>
     <p class="muted"><code>src/help.ts:155:1</code></p>
     <p>Render an unknown root command message.</p>
-  </article><article class="item" data-search="renderUnknownProviderCommand src/help.ts Render an unknown provider command message.">
+</article><article class="item" data-search="renderUnknownProviderCommand src/help.ts Render an unknown provider command message.">
     <h3>renderUnknownProviderCommand</h3>
     <p class="muted"><code>src/help.ts:160:1</code></p>
     <p>Render an unknown provider command message.</p>
-  </article><article class="item" data-search="renderCommandExecutionFailure src/help.ts Render a provider command execution failure.">
+</article><article class="item" data-search="renderCommandExecutionFailure src/help.ts Render a provider command execution failure.">
     <h3>renderCommandExecutionFailure</h3>
     <p class="muted"><code>src/help.ts:172:1</code></p>
     <p>Render a provider command execution failure.</p>
-  </article><article class="item" data-search="renderDiagnostics src/help.ts Render a diagnostic collection with a shared heading.">
+</article><article class="item" data-search="renderDiagnostics src/help.ts Render a diagnostic collection with a shared heading.">
     <h3>renderDiagnostics</h3>
     <p class="muted"><code>src/help.ts:187:1</code></p>
     <p>Render a diagnostic collection with a shared heading.</p>
-  </article><article class="item" data-search="renderCommandRows src/help.ts Render aligned CLI command rows.">
+</article><article class="item" data-search="renderCommandRows src/help.ts Render aligned CLI command rows.">
     <h3>renderCommandRows</h3>
     <p class="muted"><code>src/help.ts:210:1</code></p>
     <p>Render aligned CLI command rows.</p>
-  </article><article class="item" data-search="renderFullCommandPath src/help.ts Render a fully qualified provider command path.">
+</article><article class="item" data-search="renderFullCommandPath src/help.ts Render a fully qualified provider command path.">
     <h3>renderFullCommandPath</h3>
     <p class="muted"><code>src/help.ts:219:1</code></p>
     <p>Render a fully qualified provider command path.</p>
-  </article><article class="item" data-search="getErrorMessage src/help.ts Convert an unknown error to its CLI message.">
+</article><article class="item" data-search="getErrorMessage src/help.ts Convert an unknown error to its CLI message.">
     <h3>getErrorMessage</h3>
     <p class="muted"><code>src/help.ts:224:1</code></p>
     <p>Convert an unknown error to its CLI message.</p>
-  </article>
+</article>
     </section>
   </section><section id="view-src-packagemetadata-ts" class="view" data-view="src/packageMetadata.ts" hidden>
     <section class="panel">
@@ -4064,35 +4281,35 @@ package once the provider-facing API is stable.</p>
     <h3>readAnkhPackageMetadata</h3>
     <p class="muted"><code>src/packageMetadata.ts:27:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="validateAnkhMetadata src/packageMetadata.ts ">
+</article><article class="item" data-search="validateAnkhMetadata src/packageMetadata.ts ">
     <h3>validateAnkhMetadata</h3>
     <p class="muted"><code>src/packageMetadata.ts:143:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="resolveAnkhProviderReference src/packageMetadata.ts ">
+</article><article class="item" data-search="resolveAnkhProviderReference src/packageMetadata.ts ">
     <h3>resolveAnkhProviderReference</h3>
     <p class="muted"><code>src/packageMetadata.ts:250:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="resolvePackageCliExport src/packageMetadata.ts ">
+</article><article class="item" data-search="resolvePackageCliExport src/packageMetadata.ts ">
     <h3>resolvePackageCliExport</h3>
     <p class="muted"><code>src/packageMetadata.ts:295:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="getPackageName src/packageMetadata.ts ">
+</article><article class="item" data-search="getPackageName src/packageMetadata.ts ">
     <h3>getPackageName</h3>
     <p class="muted"><code>src/packageMetadata.ts:318:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="isProviderReference src/packageMetadata.ts ">
+</article><article class="item" data-search="isProviderReference src/packageMetadata.ts ">
     <h3>isProviderReference</h3>
     <p class="muted"><code>src/packageMetadata.ts:327:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="isRecord src/packageMetadata.ts ">
+</article><article class="item" data-search="isRecord src/packageMetadata.ts ">
     <h3>isRecord</h3>
     <p class="muted"><code>src/packageMetadata.ts:331:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="createDiagnostic src/packageMetadata.ts ">
+</article><article class="item" data-search="createDiagnostic src/packageMetadata.ts ">
     <h3>createDiagnostic</h3>
     <p class="muted"><code>src/packageMetadata.ts:344:1</code></p>
     <p class="empty">No description available.</p>
-  </article>
+</article>
     </section>
   </section><section id="view-src-packageregistry-ts" class="view" data-view="src/packageRegistry.ts" hidden>
     <section class="panel">
@@ -4101,7 +4318,7 @@ package once the provider-facing API is stable.</p>
     <h3>createPackageRegistry</h3>
     <p class="muted"><code>src/packageRegistry.ts:9:1</code></p>
     <p class="empty">No description available.</p>
-  </article>
+</article>
     </section>
   </section><section id="view-src-parser-ts" class="view" data-view="src/parser.ts" hidden>
     <section class="panel">
@@ -4110,11 +4327,11 @@ package once the provider-facing API is stable.</p>
     <h3>isHelpToken</h3>
     <p class="muted"><code>src/parser.ts:18:1</code></p>
     <p>Return whether a token requests conventional CLI help.</p>
-  </article><article class="item" data-search="parseArgv src/parser.ts ">
+</article><article class="item" data-search="parseArgv src/parser.ts ">
     <h3>parseArgv</h3>
     <p class="muted"><code>src/parser.ts:25:1</code></p>
     <p class="empty">No description available.</p>
-  </article>
+</article>
     </section>
   </section><section id="view-src-planning-ts" class="view" data-view="src/planning.ts" hidden>
     <section class="panel">
@@ -4123,67 +4340,67 @@ package once the provider-facing API is stable.</p>
     <h3>resolvePlannableCommand</h3>
     <p class="muted"><code>src/planning.ts:77:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="hasCommandPlanErrors src/planning.ts ">
+</article><article class="item" data-search="hasCommandPlanErrors src/planning.ts ">
     <h3>hasCommandPlanErrors</h3>
     <p class="muted"><code>src/planning.ts:133:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="renderCommandPlan src/planning.ts ">
+</article><article class="item" data-search="renderCommandPlan src/planning.ts ">
     <h3>renderCommandPlan</h3>
     <p class="muted"><code>src/planning.ts:137:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="renderCommandPlanJson src/planning.ts ">
+</article><article class="item" data-search="renderCommandPlanJson src/planning.ts ">
     <h3>renderCommandPlanJson</h3>
     <p class="muted"><code>src/planning.ts:173:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="renderPlanningDiagnostics src/planning.ts ">
+</article><article class="item" data-search="renderPlanningDiagnostics src/planning.ts ">
     <h3>renderPlanningDiagnostics</h3>
     <p class="muted"><code>src/planning.ts:177:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="validateProviderPlanningHandlers src/planning.ts ">
+</article><article class="item" data-search="validateProviderPlanningHandlers src/planning.ts ">
     <h3>validateProviderPlanningHandlers</h3>
     <p class="muted"><code>src/planning.ts:199:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="getPlanningBinding src/planning.ts ">
+</article><article class="item" data-search="getPlanningBinding src/planning.ts ">
     <h3>getPlanningBinding</h3>
     <p class="muted"><code>src/planning.ts:258:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="createDiagnostic src/planning.ts ">
+</article><article class="item" data-search="createDiagnostic src/planning.ts ">
     <h3>createDiagnostic</h3>
     <p class="muted"><code>src/planning.ts:306:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="getDiagnosticMessage src/planning.ts ">
+</article><article class="item" data-search="getDiagnosticMessage src/planning.ts ">
     <h3>getDiagnosticMessage</h3>
     <p class="muted"><code>src/planning.ts:354:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="getCommandPath src/planning.ts ">
+</article><article class="item" data-search="getCommandPath src/planning.ts ">
     <h3>getCommandPath</h3>
     <p class="muted"><code>src/planning.ts:358:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="getCommandPathKey src/planning.ts ">
+</article><article class="item" data-search="getCommandPathKey src/planning.ts ">
     <h3>getCommandPathKey</h3>
     <p class="muted"><code>src/planning.ts:369:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="isPlanningHandler src/planning.ts ">
+</article><article class="item" data-search="isPlanningHandler src/planning.ts ">
     <h3>isPlanningHandler</h3>
     <p class="muted"><code>src/planning.ts:373:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="isRecord src/planning.ts ">
+</article><article class="item" data-search="isRecord src/planning.ts ">
     <h3>isRecord</h3>
     <p class="muted"><code>src/planning.ts:377:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="renderDependencyList src/planning.ts ">
+</article><article class="item" data-search="renderDependencyList src/planning.ts ">
     <h3>renderDependencyList</h3>
     <p class="muted"><code>src/planning.ts:381:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="renderDiagnosticScope src/planning.ts ">
+</article><article class="item" data-search="renderDiagnosticScope src/planning.ts ">
     <h3>renderDiagnosticScope</h3>
     <p class="muted"><code>src/planning.ts:385:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="renderPlanDiagnostic src/planning.ts ">
+</article><article class="item" data-search="renderPlanDiagnostic src/planning.ts ">
     <h3>renderPlanDiagnostic</h3>
     <p class="muted"><code>src/planning.ts:395:1</code></p>
     <p class="empty">No description available.</p>
-  </article>
+</article>
     </section>
   </section><section id="view-src-providermanifestloader-ts" class="view" data-view="src/providerManifestLoader.ts" hidden>
     <section class="panel">
@@ -4192,67 +4409,67 @@ package once the provider-facing API is stable.</p>
     <h3>loadProviderManifests</h3>
     <p class="muted"><code>src/providerManifestLoader.ts:38:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="validateProviderManifest src/providerManifestLoader.ts ">
+</article><article class="item" data-search="validateProviderManifest src/providerManifestLoader.ts ">
     <h3>validateProviderManifest</h3>
     <p class="muted"><code>src/providerManifestLoader.ts:127:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="validateCapabilities src/providerManifestLoader.ts ">
+</article><article class="item" data-search="validateCapabilities src/providerManifestLoader.ts ">
     <h3>validateCapabilities</h3>
     <p class="muted"><code>src/providerManifestLoader.ts:267:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="validateCommands src/providerManifestLoader.ts ">
+</article><article class="item" data-search="validateCommands src/providerManifestLoader.ts ">
     <h3>validateCommands</h3>
     <p class="muted"><code>src/providerManifestLoader.ts:352:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="validateCommand src/providerManifestLoader.ts ">
+</article><article class="item" data-search="validateCommand src/providerManifestLoader.ts ">
     <h3>validateCommand</h3>
     <p class="muted"><code>src/providerManifestLoader.ts:405:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="validateCommandSelectors src/providerManifestLoader.ts ">
+</article><article class="item" data-search="validateCommandSelectors src/providerManifestLoader.ts ">
     <h3>validateCommandSelectors</h3>
     <p class="muted"><code>src/providerManifestLoader.ts:534:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="getCommandPathKey src/providerManifestLoader.ts ">
+</article><article class="item" data-search="getCommandPathKey src/providerManifestLoader.ts ">
     <h3>getCommandPathKey</h3>
     <p class="muted"><code>src/providerManifestLoader.ts:620:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="renderCommandPath src/providerManifestLoader.ts ">
+</article><article class="item" data-search="renderCommandPath src/providerManifestLoader.ts ">
     <h3>renderCommandPath</h3>
     <p class="muted"><code>src/providerManifestLoader.ts:624:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="getCommandPath src/providerManifestLoader.ts ">
+</article><article class="item" data-search="getCommandPath src/providerManifestLoader.ts ">
     <h3>getCommandPath</h3>
     <p class="muted"><code>src/providerManifestLoader.ts:628:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="getCapabilityId src/providerManifestLoader.ts Read one canonical capability identifier from untrusted command metadata.">
+</article><article class="item" data-search="getCapabilityId src/providerManifestLoader.ts Read one canonical capability identifier from untrusted command metadata.">
     <h3>getCapabilityId</h3>
     <p class="muted"><code>src/providerManifestLoader.ts:641:1</code></p>
     <p>Read one canonical capability identifier from untrusted command metadata.</p>
-  </article><article class="item" data-search="getOptionalStringArray src/providerManifestLoader.ts ">
+</article><article class="item" data-search="getOptionalStringArray src/providerManifestLoader.ts ">
     <h3>getOptionalStringArray</h3>
     <p class="muted"><code>src/providerManifestLoader.ts:645:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="getNonEmptyString src/providerManifestLoader.ts ">
+</article><article class="item" data-search="getNonEmptyString src/providerManifestLoader.ts ">
     <h3>getNonEmptyString</h3>
     <p class="muted"><code>src/providerManifestLoader.ts:666:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="isRecord src/providerManifestLoader.ts ">
+</article><article class="item" data-search="isRecord src/providerManifestLoader.ts ">
     <h3>isRecord</h3>
     <p class="muted"><code>src/providerManifestLoader.ts:675:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="isPathInsidePackageRoot src/providerManifestLoader.ts ">
+</article><article class="item" data-search="isPathInsidePackageRoot src/providerManifestLoader.ts ">
     <h3>isPathInsidePackageRoot</h3>
     <p class="muted"><code>src/providerManifestLoader.ts:679:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="getErrorMessage src/providerManifestLoader.ts ">
+</article><article class="item" data-search="getErrorMessage src/providerManifestLoader.ts ">
     <h3>getErrorMessage</h3>
     <p class="muted"><code>src/providerManifestLoader.ts:690:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="createDiagnostic src/providerManifestLoader.ts ">
+</article><article class="item" data-search="createDiagnostic src/providerManifestLoader.ts ">
     <h3>createDiagnostic</h3>
     <p class="muted"><code>src/providerManifestLoader.ts:706:1</code></p>
     <p class="empty">No description available.</p>
-  </article>
+</article>
     </section>
   </section><section id="view-src-providerregistry-ts" class="view" data-view="src/providerRegistry.ts" hidden>
     <section class="panel">
@@ -4261,15 +4478,15 @@ package once the provider-facing API is stable.</p>
     <h3>createProviderRegistry</h3>
     <p class="muted"><code>src/providerRegistry.ts:31:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="createCommandListing src/providerRegistry.ts ">
+</article><article class="item" data-search="createCommandListing src/providerRegistry.ts ">
     <h3>createCommandListing</h3>
     <p class="muted"><code>src/providerRegistry.ts:114:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="matchesCommandPath src/providerRegistry.ts ">
+</article><article class="item" data-search="matchesCommandPath src/providerRegistry.ts ">
     <h3>matchesCommandPath</h3>
     <p class="muted"><code>src/providerRegistry.ts:130:1</code></p>
     <p class="empty">No description available.</p>
-  </article>
+</article>
     </section>
   </section><section id="view-src-workspace-ts" class="view" data-view="src/workspace.ts" hidden>
     <section class="panel">
@@ -4278,47 +4495,47 @@ package once the provider-facing API is stable.</p>
     <h3>findWorkspaceRoots</h3>
     <p class="muted"><code>src/workspace.ts:11:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="findWorkspacePackageJsonFiles src/workspace.ts ">
+</article><article class="item" data-search="findWorkspacePackageJsonFiles src/workspace.ts ">
     <h3>findWorkspacePackageJsonFiles</h3>
     <p class="muted"><code>src/workspace.ts:42:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="findInstalledAnkhoragePackageJsonFiles src/workspace.ts ">
+</article><article class="item" data-search="findInstalledAnkhoragePackageJsonFiles src/workspace.ts ">
     <h3>findInstalledAnkhoragePackageJsonFiles</h3>
     <p class="muted"><code>src/workspace.ts:64:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="getWorkspacePatterns src/workspace.ts ">
+</article><article class="item" data-search="getWorkspacePatterns src/workspace.ts ">
     <h3>getWorkspacePatterns</h3>
     <p class="muted"><code>src/workspace.ts:87:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="getPatternsFromPackageJson src/workspace.ts ">
+</article><article class="item" data-search="getPatternsFromPackageJson src/workspace.ts ">
     <h3>getPatternsFromPackageJson</h3>
     <p class="muted"><code>src/workspace.ts:115:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="hasWorkspaceField src/workspace.ts ">
+</article><article class="item" data-search="hasWorkspaceField src/workspace.ts ">
     <h3>hasWorkspaceField</h3>
     <p class="muted"><code>src/workspace.ts:142:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="readPackageJson src/workspace.ts ">
+</article><article class="item" data-search="readPackageJson src/workspace.ts ">
     <h3>readPackageJson</h3>
     <p class="muted"><code>src/workspace.ts:146:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="fileExists src/workspace.ts ">
+</article><article class="item" data-search="fileExists src/workspace.ts ">
     <h3>fileExists</h3>
     <p class="muted"><code>src/workspace.ts:158:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="getAncestorDirectories src/workspace.ts ">
+</article><article class="item" data-search="getAncestorDirectories src/workspace.ts ">
     <h3>getAncestorDirectories</h3>
     <p class="muted"><code>src/workspace.ts:167:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="normalizeWorkspacePattern src/workspace.ts ">
+</article><article class="item" data-search="normalizeWorkspacePattern src/workspace.ts ">
     <h3>normalizeWorkspacePattern</h3>
     <p class="muted"><code>src/workspace.ts:183:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="isRecord src/workspace.ts ">
+</article><article class="item" data-search="isRecord src/workspace.ts ">
     <h3>isRecord</h3>
     <p class="muted"><code>src/workspace.ts:188:1</code></p>
     <p class="empty">No description available.</p>
-  </article>
+</article>
     </section>
   </section>
       </main>

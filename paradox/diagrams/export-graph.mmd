@@ -1,6 +1,5 @@
 graph LR
   module_package_json["package.json"]
-  module_paradox_config_ts["paradox.config.ts"]
   module_src_bin_ts["src/bin.ts"]
   module_src_cli_index_ts["src/cli/index.ts"]
   module_src_commandContext_ts["src/commandContext.ts"]
@@ -172,12 +171,16 @@ graph LR
   export_discoverAnkhPackages["discoverAnkhPackages"]
   module_src_discovery_ts --> export_discoverAnkhPackages
   export_discoverAnkhPackages -.-> export_AnkhMetadataDiscoveryResult
+  export_DiscoverAnkhPackagesFn["DiscoverAnkhPackagesFn"]
+  module_src_cli_index_ts --> export_DiscoverAnkhPackagesFn
   export_isHelpToken["isHelpToken"]
   module_src_parser_ts --> export_isHelpToken
   export_loadProviderManifests["loadProviderManifests"]
   module_src_providerManifestLoader_ts --> export_loadProviderManifests
   export_loadProviderManifests -.-> export_AnkhDiscoveredPackage
   export_loadProviderManifests -.-> export_LoadProviderManifestsResult
+  export_LoadProviderManifestsFn["LoadProviderManifestsFn"]
+  module_src_cli_index_ts --> export_LoadProviderManifestsFn
   export_LoadProviderManifestsResult["LoadProviderManifestsResult"]
   module_src_providerManifestLoader_ts --> export_LoadProviderManifestsResult
   export_LoadProviderManifestsResult -.-> export_AnkhLoadedProvider
@@ -199,3 +202,11 @@ graph LR
   export_runCli["runCli"]
   module_src_cli_index_ts --> export_runCli
   export_runCli -.-> export_AnkhCliRunResult
+  export_runCli -.-> export_RunCliOptions
+  export_RunCliOptions["RunCliOptions"]
+  module_src_cli_index_ts --> export_RunCliOptions
+  export_RunCliOptions -.-> export_AnkhCommandContext
+  export_RunCliOptions -.-> export_AnkhPackageRegistry
+  export_RunCliOptions -.-> export_AnkhProviderRegistry
+  export_RunCliOptions -.-> export_DiscoverAnkhPackagesFn
+  export_RunCliOptions -.-> export_LoadProviderManifestsFn

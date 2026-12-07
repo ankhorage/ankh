@@ -480,6 +480,12 @@ Discover Ankh package metadata from the current project and any additional packa
   - options: `DiscoverAnkhPackagesOptions`
   - returns: `Promise<AnkhMetadataDiscoveryResult>`
 
+## DiscoverAnkhPackagesFn
+
+Kind: `unknown`
+Module: `src/cli/index.ts`
+Source: `src/cli/index.ts:46:1`
+
 ## isHelpToken
 
 Kind: `function`
@@ -505,6 +511,12 @@ Source: `src/providerManifestLoader.ts:38:1`
 - `(packages: readonly AnkhDiscoveredPackage[]) => Promise<LoadProviderManifestsResult>`
   - packages: `readonly AnkhDiscoveredPackage[]`
   - returns: `Promise<LoadProviderManifestsResult>`
+
+## LoadProviderManifestsFn
+
+Kind: `unknown`
+Module: `src/cli/index.ts`
+Source: `src/cli/index.ts:50:1`
 
 ## LoadProviderManifestsResult
 
@@ -599,3 +611,20 @@ Run the root Ankh CLI against the official remote provider catalog.
   - argv: `readonly string[]`
   - options: `RunCliOptions` (optional)
   - returns: `Promise<AnkhCliRunResult>`
+
+## RunCliOptions
+
+Kind: `type`
+Module: `src/cli/index.ts`
+Source: `src/cli/index.ts:54:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| context | property | `AnkhCommandContext \| undefined` | no |  |
+| discoverPackages | property | `DiscoverAnkhPackagesFn \| undefined` | no |  |
+| loadProviders | property | `LoadProviderManifestsFn \| undefined` | no |  |
+| providerRegistry | property | `AnkhProviderRegistry \| undefined` | no |  |
+| providerRuntime | property | `AnkhProviderRuntime \| undefined` | no |  |
+| registry | property | `AnkhPackageRegistry \| undefined` | no |  |

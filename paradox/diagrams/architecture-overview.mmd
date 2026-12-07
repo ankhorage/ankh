@@ -1,16 +1,15 @@
 graph TD
-  package__ankhorage_ankh["@ankhorage/ankh"]
+  package__ankhorage_ankh["Ankh"]
+  entrypoint_src_cli_index_ts["src/cli/index.ts"]
+  package__ankhorage_ankh --> entrypoint_src_cli_index_ts
   entrypoint_src_index_ts["src/index.ts"]
   package__ankhorage_ankh --> entrypoint_src_index_ts
   module_package_json["package.json"]
   package__ankhorage_ankh -.-> module_package_json
-  module_paradox_config_ts["paradox.config.ts"]
-  package__ankhorage_ankh -.-> module_paradox_config_ts
   module_src_bin_ts["src/bin.ts"]
   package__ankhorage_ankh -.-> module_src_bin_ts
   module_src_bin_ts --> module_src_cli_index_ts
   module_src_cli_index_ts["src/cli/index.ts"]
-  package__ankhorage_ankh -.-> module_src_cli_index_ts
   module_src_cli_index_ts --> module_src_commandContext_ts
   module_src_cli_index_ts --> module_src_discovery_ts
   module_src_cli_index_ts --> module_src_execution_ts

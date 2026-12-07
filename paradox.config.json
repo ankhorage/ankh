@@ -1,0 +1,10 @@
+{
+  "$schema": "https://unpkg.com/@ankhorage/paradox@latest/schema/paradox.config.schema.json",
+  "mode": "write",
+  "package": {
+    "entrypoints": ["src/index.ts", "src/cli/index.ts"]
+  },
+  "output": {
+    "dir": "paradox"
+  }
+}
