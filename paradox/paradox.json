@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.13.8",
+      "value": "v0.13.9",
       "color": "cb3837"
     },
     {
@@ -573,7 +573,6 @@
         "AnkhPlanningHandler",
         "AnkhPlanningHandlerBinding",
         "AnkhPlanningRequest",
-        "AnkhResolvedPlannableCommand",
         "hasCommandPlanErrors",
         "renderCommandPlan",
         "renderCommandPlanJson",
@@ -655,8 +654,7 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
-        "createCapabilities",
-        "createCapability"
+        "createCapabilities"
       ]
     },
     {
