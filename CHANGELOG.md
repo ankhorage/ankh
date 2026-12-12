@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.10
+
+### Patch Changes
+
+- cd932ef: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.13.9
 
 ### Patch Changes
