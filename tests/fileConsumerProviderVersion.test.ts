@@ -58,6 +58,57 @@ test('rejects an installed provider when its lockfile conflicts with the consume
   }
 });
 
+test('rejects a consumer-local provider when only the unrelated global lock entry matches it', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 'ankh-provider-local-lock-mismatch-'));
+  const consumer = path.join(root, 'apps', 'consumer');
+  try {
+    await mkdir(consumer, { recursive: true });
+    await writeFile(path.join(root, 'package.json'), '{"workspaces":["apps/*"]}\n');
+    await writeFile(path.join(consumer, 'package.json'), '{"name":"consumer"}\n');
+    await writeFile(
+      path.join(root, 'bun.lock'),
+      '{"workspaces":{"apps/consumer":{"dependencies":{"@ankhorage/devtools":"^2.4.2"}}},"packages":{"@ankhorage/devtools":["@ankhorage/devtools@2.4.3"],"apps/consumer/@ankhorage/devtools":["@ankhorage/devtools@2.4.4"]}}\n',
+    );
+    const installed = path.join(consumer, 'node_modules', '@ankhorage', 'devtools');
+    await mkdir(installed, { recursive: true });
+    await writeFile(
+      path.join(installed, 'package.json'),
+      '{"name":"@ankhorage/devtools","version":"2.4.3"}\n',
+    );
+    const source = createFileConsumerProviderManifestSource();
+    await expectFailure(
+      source.readInstalledVersionAsync(consumer, '@ankhorage/devtools', '^2.4.2'),
+      'does not confirm installed @ankhorage/devtools@2.4.3',
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('rejects conflicting provider declarations across lockfile dependency fields', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 'ankh-provider-conflicting-lock-declarations-'));
+  try {
+    await writeFile(path.join(root, 'package.json'), '{"name":"consumer"}\n');
+    await writeFile(
+      path.join(root, 'bun.lock'),
+      '{"workspaces":{"":{"dependencies":{"@ankhorage/devtools":"^2.4.2"},"devDependencies":{"@ankhorage/devtools":"^3.0.0"}}},"packages":{"@ankhorage/devtools":["@ankhorage/devtools@2.4.3"]}}\n',
+    );
+    const installed = path.join(root, 'node_modules', '@ankhorage', 'devtools');
+    await mkdir(installed, { recursive: true });
+    await writeFile(
+      path.join(installed, 'package.json'),
+      '{"name":"@ankhorage/devtools","version":"2.4.3"}\n',
+    );
+    const source = createFileConsumerProviderManifestSource();
+    await expectFailure(
+      source.readInstalledVersionAsync(root, '@ankhorage/devtools', '^2.4.2'),
+      'declares conflicting ranges',
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
 test('rejects installed files with a mismatched provider identity', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'ankh-provider-identity-'));
   try {

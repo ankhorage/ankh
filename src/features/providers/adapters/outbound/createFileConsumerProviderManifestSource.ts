@@ -50,7 +50,7 @@ export function createFileConsumerProviderManifestSource(): ConsumerProviderMani
           }
           const lockfile = await readLockfileAsync(lockfileRoot);
           verifyLockfileDeclaration(lockfile, lockfileRoot, currentPackageRoot, packageName, range);
-          verifyLockfilePackage(lockfile, packageName, value.version);
+          verifyLockfilePackage(lockfile, lockfileRoot, root, packageName, value.version);
           return value.version;
         } catch (error) {
           if (error instanceof Error && 'code' in error && error.code === 'ENOENT') continue;
@@ -97,33 +97,40 @@ function verifyLockfileDeclaration(
   }
 }
 
-/*** Read one declared dependency range from a Bun workspace lock entry. */
+/*** Read one unambiguous declared dependency range from a Bun workspace lock entry. */
 function readDeclaredRange(workspace: Record<string, unknown>, packageName: string): unknown {
-  for (const field of [
+  const ranges = [
     'dependencies',
     'devDependencies',
     'optionalDependencies',
     'peerDependencies',
-  ]) {
+  ].flatMap((field) => {
     const dependencies = Object.entries(workspace).find(([name]) => name === field)?.[1];
-    if (!isRecord(dependencies)) continue;
+    if (!isRecord(dependencies)) return [];
     const declaredDependency = Object.entries(dependencies).find(
       ([name]) => name === packageName,
     )?.[1];
-    if (declaredDependency !== undefined) return declaredDependency;
+    return declaredDependency === undefined ? [] : [declaredDependency];
+  });
+  const uniqueRanges = [...new Set(ranges)];
+  if (uniqueRanges.length > 1) {
+    throw new Error(`Consumer Bun lockfile declares conflicting ranges for ${packageName}.`);
   }
-  return undefined;
+  return uniqueRanges[0];
 }
 
 /*** Verify that the lockfile's resolved package identity matches the installed provider version. */
 function verifyLockfilePackage(
   lockfile: Record<string, unknown>,
+  lockfileRoot: string,
+  installedPackageRoot: string,
   packageName: string,
   installedVersion: string,
 ): void {
   const { packages } = lockfile;
+  const packageKey = getLockfilePackageKey(lockfileRoot, installedPackageRoot, packageName);
   const lockEntry = isRecord(packages)
-    ? Object.entries(packages).find(([name]) => name === packageName)?.[1]
+    ? Object.entries(packages).find(([name]) => name === packageKey)?.[1]
     : undefined;
   const [identifier] = isUnknownArray(lockEntry) ? lockEntry : [];
   if (identifier !== `${packageName}@${installedVersion}`) {
@@ -131,6 +138,16 @@ function verifyLockfilePackage(
       `Consumer Bun lockfile does not confirm installed ${packageName}@${installedVersion}. Run bun install --frozen-lockfile.`,
     );
   }
+}
+
+/*** Get the Bun lockfile package key for one concrete node_modules installation location. */
+function getLockfilePackageKey(
+  lockfileRoot: string,
+  installedPackageRoot: string,
+  packageName: string,
+): string {
+  const relativeRoot = path.relative(lockfileRoot, installedPackageRoot).split(path.sep).join('/');
+  return relativeRoot === '' ? packageName : `${relativeRoot}/${packageName}`;
 }
 
 /*** Accept standard SemVer dependency ranges while rejecting tags, protocols, paths, and aliases. */
