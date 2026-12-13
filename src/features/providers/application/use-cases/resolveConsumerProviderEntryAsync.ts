@@ -23,7 +23,7 @@ export async function resolveConsumerProviderEntryAsync(input: {
   if (selectedVersion === null) return input.catalogEntry;
   const exactVersion = isExactVersion(selectedVersion)
     ? selectedVersion
-    : await resolveInstalledCaretVersionAsync(input, selectedVersion);
+    : await resolveInstalledProviderVersionAsync(input, selectedVersion);
 
   const selectedEntry = await input.providerReleaseSource.resolveAsync({
     catalogEntry: input.catalogEntry,
@@ -37,8 +37,8 @@ export async function resolveConsumerProviderEntryAsync(input: {
   return selectedEntry;
 }
 
-/*** Resolve a compatible caret to the consumer's installed immutable provider identity. */
-async function resolveInstalledCaretVersionAsync(
+/*** Resolve a semantic dependency declaration to the consumer's installed immutable provider identity. */
+async function resolveInstalledProviderVersionAsync(
   input: {
     readonly catalogEntry: AnkhProviderCatalogEntry;
     readonly consumerManifestSource: ConsumerProviderManifestSource;
@@ -46,11 +46,6 @@ async function resolveInstalledCaretVersionAsync(
   },
   range: string,
 ): Promise<string> {
-  if (!/^\^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/u.test(range)) {
-    throw new Error(
-      `Consumer selects ${input.catalogEntry.packageName} with unsupported version "${range}". Provider selections must use an exact published version or a supported caret range.`,
-    );
-  }
   const version = await input.consumerManifestSource.readInstalledVersionAsync(
     input.cwd,
     input.catalogEntry.packageName,

@@ -30,14 +30,17 @@ describe('consumer provider version selection', () => {
     expect(resolved).toEqual(latestEntry);
   });
 
-  test('resolves a managed caret range to the installed exact release', async () => {
-    const resolved = await resolve(
-      { devDependencies: { '@ankhorage/fixture': '^1.0.0' } },
-      (version) => Promise.resolve({ ...latestEntry, version }),
-      '1.2.3',
-    );
-    expect(resolved.version).toBe('1.2.3');
-  });
+  test.each(['^1.0.0', '~1.2.0', '>=1.0.0 <2.0.0'])(
+    'resolves semantic dependency range %s to the installed exact release',
+    async (range) => {
+      const resolved = await resolve(
+        { devDependencies: { '@ankhorage/fixture': range } },
+        (version) => Promise.resolve({ ...latestEntry, version }),
+        '1.2.3',
+      );
+      expect(resolved.version).toBe('1.2.3');
+    },
+  );
 
   test('fails closed when a caret range has no installed provider', async () => {
     await expectFailure(
@@ -55,12 +58,12 @@ describe('consumer provider version selection', () => {
     );
   });
 
-  test.each(['~1.0.0', 'latest', 'workspace:*', 'file:../fixture'])(
-    'fails closed for unsupported explicit version %s',
+  test.each(['latest', 'workspace:*', 'file:../fixture'])(
+    'fails closed for invalid provider selection %s',
     async (version) => {
       await expectFailure(
         resolve({ dependencies: { '@ankhorage/fixture': version } }),
-        'must use an exact published version',
+        'requires an installed compatible exact version',
       );
     },
   );
