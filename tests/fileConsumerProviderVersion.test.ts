@@ -58,7 +58,7 @@ test('rejects an installed provider when its lockfile conflicts with the consume
   }
 });
 
-test('rejects a consumer-local provider when only the unrelated global lock entry matches it', async () => {
+test('resolves a workspace-local provider from its package identity, not its consumer directory', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'ankh-provider-local-lock-mismatch-'));
   const consumer = path.join(root, 'apps', 'consumer');
   try {
@@ -67,7 +67,33 @@ test('rejects a consumer-local provider when only the unrelated global lock entr
     await writeFile(path.join(consumer, 'package.json'), '{"name":"consumer"}\n');
     await writeFile(
       path.join(root, 'bun.lock'),
-      '{"workspaces":{"apps/consumer":{"dependencies":{"@ankhorage/devtools":"^2.4.2"}}},"packages":{"@ankhorage/devtools":["@ankhorage/devtools@2.4.3"],"apps/consumer/@ankhorage/devtools":["@ankhorage/devtools@2.4.4"]}}\n',
+      '{"workspaces":{"apps/consumer":{"dependencies":{"@ankhorage/devtools":"^2.4.2"}},"providers/devtools":{"name":"@ankhorage/devtools","version":"2.4.3"}},"packages":{"@ankhorage/devtools":["@ankhorage/devtools@workspace:providers/devtools"]}}\n',
+    );
+    const installed = path.join(consumer, 'node_modules', '@ankhorage', 'devtools');
+    await mkdir(installed, { recursive: true });
+    await writeFile(
+      path.join(installed, 'package.json'),
+      '{"name":"@ankhorage/devtools","version":"2.4.3"}\n',
+    );
+    const source = createFileConsumerProviderManifestSource();
+    expect(await source.readInstalledVersionAsync(consumer, '@ankhorage/devtools', '^2.4.2')).toBe(
+      '2.4.3',
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('rejects a workspace-local provider when its lockfile package identity conflicts', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 'ankh-provider-workspace-lock-mismatch-'));
+  const consumer = path.join(root, 'apps', 'consumer');
+  try {
+    await mkdir(consumer, { recursive: true });
+    await writeFile(path.join(root, 'package.json'), '{"workspaces":["apps/*"]}\n');
+    await writeFile(path.join(consumer, 'package.json'), '{"name":"consumer"}\n');
+    await writeFile(
+      path.join(root, 'bun.lock'),
+      '{"workspaces":{"apps/consumer":{"dependencies":{"@ankhorage/devtools":"^2.4.2"}},"providers/devtools":{"name":"@ankhorage/devtools","version":"2.4.4"}},"packages":{"@ankhorage/devtools":["@ankhorage/devtools@workspace:providers/devtools"]}}\n',
     );
     const installed = path.join(consumer, 'node_modules', '@ankhorage', 'devtools');
     await mkdir(installed, { recursive: true });

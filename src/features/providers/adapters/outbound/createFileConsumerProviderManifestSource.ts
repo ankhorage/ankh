@@ -50,7 +50,7 @@ export function createFileConsumerProviderManifestSource(): ConsumerProviderMani
           }
           const lockfile = await readLockfileAsync(lockfileRoot);
           verifyLockfileDeclaration(lockfile, lockfileRoot, currentPackageRoot, packageName, range);
-          verifyLockfilePackage(lockfile, lockfileRoot, root, packageName, value.version);
+          verifyLockfilePackage(lockfile, packageName, value.version);
           return value.version;
         } catch (error) {
           if (error instanceof Error && 'code' in error && error.code === 'ENOENT') continue;
@@ -122,18 +122,19 @@ function readDeclaredRange(workspace: Record<string, unknown>, packageName: stri
 /*** Verify that the lockfile's resolved package identity matches the installed provider version. */
 function verifyLockfilePackage(
   lockfile: Record<string, unknown>,
-  lockfileRoot: string,
-  installedPackageRoot: string,
   packageName: string,
   installedVersion: string,
 ): void {
   const { packages } = lockfile;
-  const packageKey = getLockfilePackageKey(lockfileRoot, installedPackageRoot, packageName);
+  const packageKey = getLockfilePackageKey(packageName);
   const lockEntry = isRecord(packages)
     ? Object.entries(packages).find(([name]) => name === packageKey)?.[1]
     : undefined;
   const [identifier] = isUnknownArray(lockEntry) ? lockEntry : [];
-  if (identifier !== `${packageName}@${installedVersion}`) {
+  if (
+    identifier !== `${packageName}@${installedVersion}` &&
+    !isLockfileWorkspacePackage(lockfile, identifier, packageName, installedVersion)
+  ) {
     throw new Error(
       `Consumer Bun lockfile does not confirm installed ${packageName}@${installedVersion}. Run bun install --frozen-lockfile.`,
     );
@@ -141,13 +142,28 @@ function verifyLockfilePackage(
 }
 
 /*** Get the Bun lockfile package key for one concrete node_modules installation location. */
-function getLockfilePackageKey(
-  lockfileRoot: string,
-  installedPackageRoot: string,
+function getLockfilePackageKey(packageName: string): string {
+  return packageName;
+}
+
+/*** Verify a workspace lock entry against its declared package identity and installed version. */
+function isLockfileWorkspacePackage(
+  lockfile: Record<string, unknown>,
+  identifier: unknown,
   packageName: string,
-): string {
-  const relativeRoot = path.relative(lockfileRoot, installedPackageRoot).split(path.sep).join('/');
-  return relativeRoot === '' ? packageName : `${relativeRoot}/${packageName}`;
+  installedVersion: string,
+): boolean {
+  if (typeof identifier !== 'string' || !identifier.startsWith(`${packageName}@workspace:`)) {
+    return false;
+  }
+  const workspacePath = identifier.slice(`${packageName}@workspace:`.length);
+  const { workspaces } = lockfile;
+  const workspace = isRecord(workspaces)
+    ? Object.entries(workspaces).find(([name]) => name === workspacePath)?.[1]
+    : undefined;
+  return (
+    isRecord(workspace) && workspace.name === packageName && workspace.version === installedVersion
+  );
 }
 
 /*** Accept standard SemVer dependency ranges while rejecting tags, protocols, paths, and aliases. */
