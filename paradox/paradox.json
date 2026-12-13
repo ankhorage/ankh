@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.13.11",
+      "value": "v0.13.12",
       "color": "cb3837"
     },
     {
@@ -3591,13 +3591,101 @@
       }
     },
     {
+      "name": "readLockfileAsync",
+      "description": "Read the Bun lockfile that must confirm the consumer's installed provider identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts",
+        "line": 66,
+        "column": 1
+      }
+    },
+    {
+      "name": "verifyLockfileDeclaration",
+      "description": "Verify that the lockfile preserves the invoking consumer's declared dependency range.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts",
+        "line": 80,
+        "column": 1
+      }
+    },
+    {
+      "name": "readDeclaredRange",
+      "description": "Read one unambiguous declared dependency range from a Bun workspace lock entry.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts",
+        "line": 101,
+        "column": 1
+      }
+    },
+    {
+      "name": "verifyLockfilePackage",
+      "description": "Verify that the lockfile's resolved package identity matches the installed provider version.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts",
+        "line": 123,
+        "column": 1
+      }
+    },
+    {
+      "name": "getLockfilePackageKey",
+      "description": "Get the Bun lockfile package key for one concrete node_modules installation location.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts",
+        "line": 145,
+        "column": 1
+      }
+    },
+    {
+      "name": "isLockfileWorkspacePackage",
+      "description": "Verify a workspace lock entry against its declared package identity and installed version.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts",
+        "line": 150,
+        "column": 1
+      }
+    },
+    {
+      "name": "isSemanticDependencyRange",
+      "description": "Accept standard SemVer dependency ranges while rejecting tags, protocols, paths, and aliases.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts",
+        "line": 170,
+        "column": 1
+      }
+    },
+    {
+      "name": "isSemanticRangeToken",
+      "description": "Recognize one comparator or wildcard token within a standard SemVer dependency range.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts",
+        "line": 179,
+        "column": 1
+      }
+    },
+    {
       "name": "isValidNpmPackageName",
       "description": "Validate package-name segments before using them in a filesystem path.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts",
-        "line": 57,
+        "line": 186,
         "column": 1
       }
     },
@@ -3608,7 +3696,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts",
-        "line": 68,
+        "line": 197,
+        "column": 1
+      }
+    },
+    {
+      "name": "isUnknownArray",
+      "description": "Narrow an unknown value to an array without widening its entries to any.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts",
+        "line": 202,
         "column": 1
       }
     },
@@ -3943,8 +4042,8 @@
       }
     },
     {
-      "name": "resolveInstalledCaretVersionAsync",
-      "description": "Resolve a compatible caret to the consumer's installed immutable provider identity.",
+      "name": "resolveInstalledProviderVersionAsync",
+      "description": "Resolve a semantic dependency declaration to the consumer's installed immutable provider identity.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -3960,7 +4059,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/application/use-cases/resolveConsumerProviderEntryAsync.ts",
-        "line": 68,
+        "line": 63,
         "column": 1
       }
     },
@@ -3971,7 +4070,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/application/use-cases/resolveConsumerProviderEntryAsync.ts",
-        "line": 90,
+        "line": 85,
         "column": 1
       }
     },
@@ -3982,7 +4081,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/providers/application/use-cases/resolveConsumerProviderEntryAsync.ts",
-        "line": 97,
+        "line": 92,
         "column": 1
       }
     },
@@ -9332,6 +9431,96 @@
         "sourcePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts"
       },
       {
+        "fromSymbol": "readInstalledVersionAsync",
+        "toSymbol": "isSemanticDependencyRange",
+        "callExpression": "isSemanticDependencyRange",
+        "sourcePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts"
+      },
+      {
+        "fromSymbol": "readInstalledVersionAsync",
+        "toSymbol": "readLockfileAsync",
+        "callExpression": "readLockfileAsync",
+        "sourcePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts"
+      },
+      {
+        "fromSymbol": "readInstalledVersionAsync",
+        "toSymbol": "verifyLockfileDeclaration",
+        "callExpression": "verifyLockfileDeclaration",
+        "sourcePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts"
+      },
+      {
+        "fromSymbol": "readInstalledVersionAsync",
+        "toSymbol": "verifyLockfilePackage",
+        "callExpression": "verifyLockfilePackage",
+        "sourcePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts"
+      },
+      {
+        "fromSymbol": "readLockfileAsync",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts"
+      },
+      {
+        "fromSymbol": "readLockfileAsync",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts"
+      },
+      {
+        "fromSymbol": "verifyLockfileDeclaration",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts"
+      },
+      {
+        "fromSymbol": "verifyLockfileDeclaration",
+        "toSymbol": "readDeclaredRange",
+        "callExpression": "readDeclaredRange",
+        "sourcePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts"
+      },
+      {
+        "fromSymbol": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts"
+      },
+      {
+        "fromSymbol": "verifyLockfilePackage",
+        "toSymbol": "getLockfilePackageKey",
+        "callExpression": "getLockfilePackageKey",
+        "sourcePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts"
+      },
+      {
+        "fromSymbol": "verifyLockfilePackage",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts"
+      },
+      {
+        "fromSymbol": "verifyLockfilePackage",
+        "toSymbol": "isUnknownArray",
+        "callExpression": "isUnknownArray",
+        "sourcePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts"
+      },
+      {
+        "fromSymbol": "verifyLockfilePackage",
+        "toSymbol": "isLockfileWorkspacePackage",
+        "callExpression": "isLockfileWorkspacePackage",
+        "sourcePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts"
+      },
+      {
+        "fromSymbol": "isLockfileWorkspacePackage",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts"
+      },
+      {
+        "fromSymbol": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts",
+        "toSymbol": "isSemanticRangeToken",
+        "callExpression": "isSemanticRangeToken",
+        "sourcePath": "src/features/providers/adapters/outbound/createFileConsumerProviderManifestSource.ts"
+      },
+      {
         "fromSymbol": "readAsync",
         "toSymbol": "readFile",
         "callExpression": "readFile",
@@ -9615,8 +9804,8 @@
       },
       {
         "fromSymbol": "resolveConsumerProviderEntryAsync",
-        "toSymbol": "resolveInstalledCaretVersionAsync",
-        "callExpression": "resolveInstalledCaretVersionAsync",
+        "toSymbol": "resolveInstalledProviderVersionAsync",
+        "callExpression": "resolveInstalledProviderVersionAsync",
         "sourcePath": "src/features/providers/application/use-cases/resolveConsumerProviderEntryAsync.ts"
       },
       {
@@ -9626,13 +9815,13 @@
         "sourcePath": "src/features/providers/application/use-cases/resolveConsumerProviderEntryAsync.ts"
       },
       {
-        "fromSymbol": "resolveInstalledCaretVersionAsync",
+        "fromSymbol": "resolveInstalledProviderVersionAsync",
         "toSymbol": "readInstalledVersionAsync",
         "callExpression": "input.consumerManifestSource.readInstalledVersionAsync",
         "sourcePath": "src/features/providers/application/use-cases/resolveConsumerProviderEntryAsync.ts"
       },
       {
-        "fromSymbol": "resolveInstalledCaretVersionAsync",
+        "fromSymbol": "resolveInstalledProviderVersionAsync",
         "toSymbol": "isExactVersion",
         "callExpression": "isExactVersion",
         "sourcePath": "src/features/providers/application/use-cases/resolveConsumerProviderEntryAsync.ts"

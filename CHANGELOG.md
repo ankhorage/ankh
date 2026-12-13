@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.12
+
+### Patch Changes
+
+- 22378d4: Resolve semantic provider dependency ranges through lockfile-confirmed installed versions.
+
 ## 0.13.11
 
 ### Patch Changes
