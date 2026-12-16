@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.14
+
+### Patch Changes
+
+- fc3cb03: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.13.13
 
 ### Patch Changes
