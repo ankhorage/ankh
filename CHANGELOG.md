@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.21
+
+### Patch Changes
+
+- bf360b3: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.13.20
 
 ### Patch Changes
