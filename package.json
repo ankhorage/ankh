@@ -64,7 +64,7 @@
   },
   "dependencies": {
     "@ankhorage/capability": "^0.2.3",
-    "@ankhorage/contracts": "^29.27.1",
+    "@ankhorage/contracts": "^30.0.0",
     "yaml": "^2.9.1"
   },
   "devDependencies": {
