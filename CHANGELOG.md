@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.49
+
+### Patch Changes
+
+- b943fba: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.13.48
 
 ### Patch Changes
