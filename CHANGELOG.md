@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.53
+
+### Patch Changes
+
+- 636da2c: Update dependencies: `@ankhorage/capability`.
+
 ## 0.13.52
 
 ### Patch Changes
