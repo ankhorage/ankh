@@ -68,7 +68,7 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^2.17.2",
+    "@ankhorage/devtools": "^3.4.65",
     "@ankhorage/doctor": "^0.16.59",
     "@ankhorage/paradox": "^0.7.6",
     "@types/bun": "^1.4.5",
