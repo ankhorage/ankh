@@ -63,7 +63,7 @@
     "version-packages": "ankhorage-changeset version"
   },
   "dependencies": {
-    "@ankhorage/capability": "^0.2.3",
+    "@ankhorage/capability": "^0.2.4",
     "@ankhorage/contracts": "^31.2.0",
     "yaml": "^2.9.1"
   },
