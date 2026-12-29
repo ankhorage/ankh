@@ -6,7 +6,7 @@
       "name": "@ankhorage/ankh",
       "dependencies": {
         "@ankhorage/capability": "^0.2.4",
-        "@ankhorage/contracts": "^31.11.0",
+        "@ankhorage/contracts": "^31.12.0",
         "yaml": "^2.9.1",
       },
       "devDependencies": {
@@ -40,7 +40,7 @@
 
     "@ankhorage/connection": ["@ankhorage/connection@0.3.0", "", {}, "sha512-pxXaBy8eTtBdUpbCDzh+MKc/F/br+w1tpWb/gZqB+Q3WRPy9ADZzE7rICXqb9IIzez3C5D62zSbF75xCzEonBw=="],
 
-    "@ankhorage/contracts": ["@ankhorage/contracts@31.11.0", "", { "dependencies": { "@ankhorage/color-theory": "^0.5.0", "@ankhorage/structure": "^0.5.1", "@ankhorage/utility": "^1.15.0" } }, "sha512-KFeH79c+tmJ3jXt3Zdj3K6SX9OD6/3oaBTXqm6bhZxh9RRmQtqT4ZCh5X7zpYTo4N/epiJNzRJoPjnLl0KVyHg=="],
+    "@ankhorage/contracts": ["@ankhorage/contracts@31.12.0", "", { "dependencies": { "@ankhorage/color-theory": "^0.5.0", "@ankhorage/structure": "^0.5.1", "@ankhorage/utility": "^1.15.1" } }, "sha512-GBGIPwx5/qIX704wx/YtQU+tC87E3dH7SAns9JERFep9Wo4t/p+BQWLiVWYcxKLvYUfEh5Ar/zdTjPjoH1+5wQ=="],
 
     "@ankhorage/data-sources": ["@ankhorage/data-sources@2.4.0", "", { "dependencies": { "@ankhorage/contracts": "^26.17.1" } }, "sha512-mlJoIyHPEQ8jxXs6HIiyQvlU5DYYcoH/aM9b8ORsPkBhAregni8srr1IcphZQy4SXnnjWcu0Xj/4xk5t5zJCEw=="],
 
@@ -2158,7 +2158,7 @@
 
     "@ankhorage/capability/@ankhorage/utility": ["@ankhorage/utility@1.14.0", "", { "peerDependencies": { "fastify": "^5.12.5" }, "optionalPeers": ["fastify"] }, "sha512-EuBr6ZZyqkhBtskRrZiDGwPYJKE1/332J94XJf5M05qEhHDm2QU21tVaGQ/yq/DH5WGVWypClGt528mHYj/Vvw=="],
 
-    "@ankhorage/contracts/@ankhorage/utility": ["@ankhorage/utility@1.15.0", "", { "dependencies": { "read-excel-file": "9.3.32", "write-excel-file": "4.1.23" }, "peerDependencies": { "fastify": "^5.12.5" }, "optionalPeers": ["fastify"] }, "sha512-xgTWzEHIO+sLGk8pfowQ+bHIr9vwQUM3S5bhqwPNsCpIvtqH6NwPHZLbiiDjEiJdtkC/A+pN+Dz7dsuOF9jWAQ=="],
+    "@ankhorage/contracts/@ankhorage/utility": ["@ankhorage/utility@1.15.1", "", { "dependencies": { "read-excel-file": "9.3.33", "write-excel-file": "4.1.24" }, "peerDependencies": { "fastify": "^5.12.5" }, "optionalPeers": ["fastify"] }, "sha512-inqPLjFNGEnlZ8X7SXUcldUsw4LSSuiAl+mejkrg9N47DW9OqmM4arkftjpS6CAhn2imDF/cgr0RA3OfrbyZmw=="],
 
     "@ankhorage/data-sources/@ankhorage/contracts": ["@ankhorage/contracts@26.20.1", "", { "dependencies": { "@ankhorage/color-theory": "^0.3.4", "@ankhorage/utility": "^1.11.0" } }, "sha512-CfEQFqpsxk0FM9zkL8sP40E96tJRpIsAVk+NcHt4y2Y8KWjdxVrrhp38ZjMVwcCi6Wt112FqsCvA61Op6W5hdw=="],
 
@@ -2473,10 +2473,6 @@
     "@ankhorage/auth/@ankhorage/contracts/@ankhorage/color-theory": ["@ankhorage/color-theory@0.3.4", "", { "dependencies": { "@types/culori": "^4.0.1", "culori": "^4.0.2" } }, "sha512-zM4GfmwJFXolPElp9gaGCZ7syIYAq8a1NFsLO9SSgjnrL6ceCsmsko58iFqAXe5XeXe7rsj4ON33dSwJRjeygA=="],
 
     "@ankhorage/auth/@ankhorage/contracts/@ankhorage/utility": ["@ankhorage/utility@1.11.0", "", { "peerDependencies": { "fastify": "^5.12.5" }, "optionalPeers": ["fastify"] }, "sha512-SskvBXAdU1SNmyi4mWn0Dcv1ljzAVlTE3vcdHQaYiPBCONtLjCgfUFUHooBfKZBPvoM+o9848Yk+EJVTSy5vfA=="],
-
-    "@ankhorage/contracts/@ankhorage/utility/read-excel-file": ["read-excel-file@9.3.32", "", { "dependencies": { "fflate": "^0.8.4", "saxen": "^12.1.0", "unzipper-esm": "^0.13.3", "worker-f": "^0.1.12" } }, "sha512-qu5feQ80Irz3yjmOI+FCwn6KLlZC+YKBG719J5sO4OeuYTVYxs1ycsMC8bG5G5ZsrJZQukgD8EIcTH0u2amGrg=="],
-
-    "@ankhorage/contracts/@ankhorage/utility/write-excel-file": ["write-excel-file@4.1.23", "", { "dependencies": { "archiver-node": "^9.0.1", "fflate": "^0.8.4" } }, "sha512-VYEiR67txclobqW09uqQq7vL2JQfxgjCXnStnSWcTBHeslYjEoRpATpDCXQEoOy7Vd8e2aAr4ssMtfvCnaWawg=="],
 
     "@ankhorage/data-sources/@ankhorage/contracts/@ankhorage/color-theory": ["@ankhorage/color-theory@0.3.4", "", { "dependencies": { "@types/culori": "^4.0.1", "culori": "^4.0.2" } }, "sha512-zM4GfmwJFXolPElp9gaGCZ7syIYAq8a1NFsLO9SSgjnrL6ceCsmsko58iFqAXe5XeXe7rsj4ON33dSwJRjeygA=="],
 
